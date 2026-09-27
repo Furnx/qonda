@@ -330,7 +330,7 @@ The architecture should be designed so that the AI/LLM provider can potentially 
 
 ## 18. MVP Scope
 
-These decisions narrow the first version. They resolve Q1 and Q4 and narrow Q6 and Q7 in the [open questions](open-questions.md).
+These decisions narrow the first version. They resolve Q1, Q4 and Q6 and narrow Q7 in the [open questions](open-questions.md).
 
 ### Primary user
 
@@ -347,10 +347,22 @@ The architecture should still leave room for both, as described in section 12.
 
 ### Content
 
-One topic, from one book, for one grade. The shortlist is:
+Two topics, chosen for breadth. Vertical projectile motion is mostly calculations, while the heart leans on written explanations and diagrams. Together they cover both ways of checking answers (see Q7).
 
-* Life Sciences, Grade 10: the heart.
-* Physical Sciences, Grade 12: vertical projectile motion.
+* **Life Sciences, Grade 10: the heart.**
+  * CAPS: Term 3, "Transport systems in mammals (Human)".
+  * Source: chapter 7, "Transport systems in animals", of [Siyavula's Grade 10 Life Sciences textbook](https://www.siyavula.com/read/za/life-sciences/grade-10).
+* **Physical Sciences, Grade 12: vertical projectile motion.**
+  * CAPS: Term 1, "Vertical projectile motion in one dimension (1D)".
+  * Source: chapter 3 of [Siyavula's Grade 12 Physical Sciences textbook](https://www.siyavula.com/read/za/physical-sciences/grade-12/vertical-projectile-motion-in-one-dimension).
+
+The content must come from the CC BY versions of these books, not from Siyavula's branded PDFs (see Q11).
+
+The topics are built one after the other:
+
+* An early experiment that tests the riskiest assumption covers both topics, and its results decide which topic is built first.
+* Adding the second topic should need only new content, not new code.
+* If more people join the team, both topics can be built at the same time.
 
 ### Questions and answers
 

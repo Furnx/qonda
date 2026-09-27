@@ -24,14 +24,6 @@ English and Afrikaans only, or explanations in other official languages as well?
 
 **Why it matters:** LLM quality varies a lot across South African languages, especially for speech. This affects provider choice, cost and how tutoring quality is tested.
 
-### Q6. What is the MVP slice?
-
-Which single grade, subject and topic should the first version cover?
-
-**Why it matters:** a maths tutor needs equation rendering and answer checking; a history tutor needs essay feedback. They are very different builds.
-
-**Progress:** narrowed to one topic, from one book, for one grade, with a shortlist of Life Sciences Grade 10 (the heart) or Physical Sciences Grade 12 (vertical projectile motion). See [section 18 of the brief](product-brief.md#18-mvp-scope). Still to decide: which of the two, and which book.
-
 ### Q7. How is the tutor's correctness ensured?
 
 How do we know the tutor's own working is right, and that it is right when it tells a learner their answer is wrong?
@@ -69,7 +61,7 @@ Can it keep copies of copyrighted textbooks that learners upload? Could openly l
 
 **Why it matters:** this affects storage, whether material can be shared between learners, and where the MVP's starter content comes from.
 
-**Progress:** checked on 2026-09-28 for the MVP's content. Siyavula's textbooks cover both shortlisted topics. Whether their content can be used depends on which copy it comes from:
+**Progress:** checked on 2026-09-28 for the MVP's content. Siyavula's textbooks cover both MVP topics. Whether their content can be used depends on which copy it comes from:
 
 - Siyavula's branded PDFs and ePubs are CC BY-ND. They may be copied and shared, but "you cannot adapt or change these versions". Lessons generated from them would probably count as adaptations.
 - The same content is also released under CC BY on [Siyavula's website](https://www.siyavula.com/read) (CC BY 3.0) and as unbranded ePubs. Siyavula says these may be adapted "in any way, with the only requirement being to give appropriate credit to Siyavula". The CC BY licence also requires saying that the material was changed.
@@ -101,3 +93,7 @@ Still to decide: whether it belongs in the MVP or comes later; its name, persona
 ### Q4. Which devices, data budgets and connectivity must be supported?
 
 **Answer:** mobile-first, with other platforms later. The data-budget and connectivity parts moved to Q12. Recorded in [section 18 of the brief](product-brief.md#18-mvp-scope).
+
+### Q6. What is the MVP slice?
+
+**Answer:** two topics, built one after the other: Life Sciences Grade 10 (the heart) and Physical Sciences Grade 12 (vertical projectile motion). Both come from Siyavula's openly licensed textbooks. The question asked for a single topic, but the owner chose both for breadth: one topic is mostly calculations and the other is mostly written explanations. Recorded in [section 18 of the brief](product-brief.md#18-mvp-scope).

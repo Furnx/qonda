@@ -1,0 +1,12 @@
+# Secrets: real credentials (API keys, database passwords) must never be committed.
+# Commit a .env.example with placeholder values instead.
+.env
+.env.*
+!.env.example
+
+# Operating system files
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Language- and tool-specific rules are added when the stack is chosen.

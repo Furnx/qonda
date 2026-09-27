@@ -1,0 +1,23 @@
+# Store text files with LF line endings in the repository, and check them out
+# with LF on every machine regardless of that machine's core.autocrlf setting.
+# This keeps shell scripts and Docker builds working when developing on Windows.
+* text=auto eol=lf
+
+# Windows batch files need CRLF line endings to run reliably.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary files: never convert line endings or show text diffs.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.docx binary
+*.pptx binary
+*.zip binary
+*.mp3 binary
+*.wav binary
+*.mp4 binary

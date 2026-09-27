@@ -1,0 +1,31 @@
+# Architecture Decision Records
+
+This folder records the significant decisions made about Qonda: what was decided, which options were considered, and why.
+
+An Architecture Decision Record (ADR) is a short document that captures one decision at the time it is made. A single architecture document tends to be edited until it only describes the current design; ADRs keep the history of *why* the design looks the way it does, including the options that were rejected.
+
+## When to write one
+
+Write an ADR when a decision:
+
+- is hard or expensive to reverse (for example, the backend language, the database, or how learners sign in);
+- affects several parts of the system;
+- involved choosing between real alternatives; or
+- answers one of the [open questions](../open-questions.md).
+
+Small, easily reversed choices don't need one.
+
+## How to write one
+
+1. Copy [template.md](template.md) to a new file named with the next number and a short title, for example `0001-choose-database.md`.
+2. Fill in every section. Keep the rejected options and the reasons they lost; they are the most useful part later.
+3. Set the status to **Proposed** while the decision is being discussed, and to **Accepted** once it is made.
+4. Add the ADR to the index below.
+
+By convention, an accepted ADR is not rewritten. If a decision changes, write a new ADR and set the old one's status to **Superseded by ADR-NNNN**, so the history stays intact.
+
+## Index
+
+| ADR | Title | Status |
+|---|---|---|
+| | *No decisions recorded yet.* | |

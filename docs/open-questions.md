@@ -43,6 +43,8 @@ How many attempts count as "sufficient"? Can a teacher configure it? How does th
 
 **Why it matters:** this rule is the core of the product's learning philosophy, so it needs to be explicit, testable and hard to bypass.
 
+**Progress:** [ADR-0001](decisions/0001-enforce-teaching-rules-with-code-and-instructions.md) decides that the tutor's rules are enforced by a mix of code and instructions to the AI, with the uploaded material as the single source of truth. Still open: how many attempts count as sufficient, whether a teacher can configure it, and which rules are enforced in code.
+
 ### Q9. How will we know the learning loop "works effectively"?
 
 The brief's MVP principle requires proving this. What is measured: quiz improvement, attempts made before asking for hints, whether learners come back?

@@ -22,13 +22,14 @@ Last updated: 2026-09-28, during the second session.
   - Content is two topics, for breadth: Life Sciences Grade 10 (the heart) and Physical Sciences Grade 12 (vertical projectile motion), from the CC BY versions of Siyavula's textbooks. They are built one after the other, and the owner picks which goes first. If more people join, both can be built at the same time.
   - Questions are limited to those with answers in the book or its teacher's guide. The book is the source of truth for what is correct.
 - **AI models during development:** free for now, to see how far that goes. The owner's laptop can't run models locally (see the environment notes), so this means a hosted free tier such as Google's Gemini API. Google uses free-tier content to improve its products, so only book content and invented learner answers may go through it, never real learners' data (Q2).
-- **Open questions:** Q1, Q4 and Q6 are resolved, Q7 is narrowed, Q11 has progress on the MVP books' licences, and Q12 was split out from Q4. Q13 (a tutor character or mascot) was added; the owner is leaning towards a funny, quirky character.
+- **Teaching rules:** enforced by a mix of code and instructions to the AI, with the uploaded material as the single source of truth ([ADR-0001](decisions/0001-enforce-teaching-rules-with-code-and-instructions.md)).
+- **Open questions:** Q1, Q4 and Q6 are resolved, Q7 is narrowed, Q8 has progress from ADR-0001, Q11 has progress on the MVP books' licences, and Q12 was split out from Q4. Q13 (a tutor character or mascot) was added; the owner is leaning towards a funny, quirky character.
 
 ## The plan
 
 Each step feeds the next.
 
-3. **Architecture** ← *current step*, following section 17 of the brief: components and how they interact, the MVP loop, risks and a roadmap. The output is [docs/architecture.md](architecture.md), describing the current design, plus an ADR for each technology decision. The first draft of the building blocks is written and waiting for the owner's review. Points raised for this step:
+3. **Architecture** ← *current step*, following section 17 of the brief: components and how they interact, the MVP loop, risks and a roadmap. The output is [docs/architecture.md](architecture.md), describing the current design, plus an ADR for each technology decision. The first draft of the building blocks is written. One of its three design choices is decided (ADR-0001), and two are open. Points raised for this step:
    - Q13 stays open only if the tutor's persona (name, personality, voice) is kept separate from its teaching rules.
    - Lessons and quiz questions generated from CC BY material must credit the source and say that it was changed (see Q11). Generated content therefore has to keep track of the material it came from.
    - The tutoring hasn't been tested yet, because step 2 is parked. Its teaching rules and the AI provider should therefore be easy to change.
@@ -61,7 +62,9 @@ Each step feeds the next.
 
 Let the owner answer these before offering answers.
 
-1. **Review the architecture draft** in [docs/architecture.md](architecture.md), including the three design choices it leaves open.
+1. **Decide the architecture draft's two open choices** ([docs/architecture.md](architecture.md#choices-for-the-owner)):
+   - **One application or separate services.** The owner asked for unbiased information on the options, which is now in the draft.
+   - **When lessons are generated.** The owner confirmed they come straight from the uploaded material. Still to decide: whether they are built once after upload and stored, or built fresh each time a learner opens one.
 2. **Before step 4: pick which topic is built first.** Step 2 was going to inform this, but it is parked.
 3. **Optional understanding check** from the repository setup:
    - If both `apps/api/.env` and `apps/api/.env.example` are added, which one does git track, and which lines of `.gitignore` decide that?

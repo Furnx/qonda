@@ -28,4 +28,4 @@ By convention, an accepted ADR is not rewritten. If a decision changes, write a 
 
 | ADR | Title | Status |
 |---|---|---|
-| | *No decisions recorded yet.* | |
+| [0001](0001-enforce-teaching-rules-with-code-and-instructions.md) | Enforce the tutor's teaching rules with both code and instructions | Accepted |

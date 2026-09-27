@@ -6,12 +6,6 @@ Question IDs are permanent, so ADRs and discussions can refer to them (for examp
 
 ## Open
 
-### Q1. Who is the first user, and who supplies the learning material?
-
-Is the MVP for a learner working alone, uploading their own homework and notes? Or is it teacher-led, with a teacher uploading material and setting assignments?
-
-**Why it matters:** this changes the MVP scope, the sign-in and roles model, and the content model more than any other question.
-
 ### Q2. How is learners' personal information handled under POPIA?
 
 Most high-school learners are under 18. POPIA sets specific conditions for processing children's personal information, which generally require consent from a parent or guardian. It also restricts sending personal information outside South Africa, which happens whenever a learner's data is sent to an AI service hosted overseas.
@@ -24,12 +18,6 @@ For example, a learner mentions abuse, self-harm or bullying during a conversati
 
 **Why it matters:** any conversational product used by minors needs a defined and tested response, possibly including a way to involve a responsible adult.
 
-### Q4. Which devices, data budgets and connectivity must be supported?
-
-Is the product phone-first? How much mobile data may a typical session use? Must any of it work offline?
-
-**Why it matters:** this decides between a website, an installable web app (PWA) and a native app, and whether voice tutoring, the most data-hungry feature, is realistic early on.
-
 ### Q5. Which languages must the tutor use?
 
 English and Afrikaans only, or explanations in other official languages as well?
@@ -41,6 +29,8 @@ English and Afrikaans only, or explanations in other official languages as well?
 Which single grade, subject and topic should the first version cover?
 
 **Why it matters:** a maths tutor needs equation rendering and answer checking; a history tutor needs essay feedback. They are very different builds.
+
+**Progress:** narrowed to one topic, from one book, for one grade, with a shortlist of Life Sciences Grade 10 (the heart) or Physical Sciences Grade 12 (vertical projectile motion). See [section 18 of the brief](product-brief.md#18-mvp-scope). Still to decide: which of the two, and which book.
 
 ### Q7. How is the tutor's correctness ensured?
 
@@ -72,6 +62,18 @@ Can it keep copies of copyrighted textbooks that learners upload? Could openly l
 
 **Why it matters:** this affects storage, whether material can be shared between learners, and where the MVP's starter content comes from.
 
+### Q12. What data budget and offline support must the mobile experience meet?
+
+Split out from Q4. How much mobile data may a typical session use, including uploading material? Must any of it work offline, or with an unreliable connection?
+
+**Why it matters:** mobile data is expensive for many South African learners. These limits shape how uploads, lessons and voice features reach the phone.
+
 ## Resolved
 
-None yet.
+### Q1. Who is the first user, and who supplies the learning material?
+
+**Answer:** an individual learner, who uploads learning material on demand. For the MVP, the project team uploads the test material through the same feature. Teacher features and institution-supplied material come later. Recorded in [section 18 of the brief](product-brief.md#18-mvp-scope).
+
+### Q4. Which devices, data budgets and connectivity must be supported?
+
+**Answer:** mobile-first, with other platforms later. The data-budget and connectivity parts moved to Q12. Recorded in [section 18 of the brief](product-brief.md#18-mvp-scope).

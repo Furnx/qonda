@@ -327,3 +327,31 @@ The system should be designed incrementally, with each major component being und
 Where requirements are ambiguous, explicitly state the assumption rather than silently inventing requirements.
 
 The architecture should be designed so that the AI/LLM provider can potentially be changed later without rewriting the entire application.
+
+## 18. MVP Scope
+
+These decisions narrow the first version. They resolve Q1 and Q4 and narrow Q6 in the [open questions](open-questions.md).
+
+### Primary user
+
+The MVP is for an individual learner, who can upload learning material on demand. Because learners upload their own material, turning uploaded material into lessons is part of the MVP.
+
+For the MVP, the project team will upload the test material through that same feature.
+
+### Out of scope for the MVP
+
+* Teacher features, such as a teacher making material available to their learners.
+* Material supplied by institutions, such as schools or the Department of Basic Education.
+
+The architecture should still leave room for both, as described in section 12.
+
+### Content
+
+One topic, from one book, for one grade. The shortlist is:
+
+* Life Sciences, Grade 10: the heart.
+* Physical Sciences, Grade 12: vertical projectile motion.
+
+### Platform
+
+Mobile-first. Other platforms will be supported later.

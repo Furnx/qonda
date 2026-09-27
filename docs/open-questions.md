@@ -68,6 +68,14 @@ Split out from Q4. How much mobile data may a typical session use, including upl
 
 **Why it matters:** mobile data is expensive for many South African learners. These limits shape how uploads, lessons and voice features reach the phone.
 
+### Q13. Should the tutor have a character, such as a mascot with a voice and a personality?
+
+Raised by the owner, inspired by an AI mascot in Turbo AI. **Current leaning:** yes, a funny, quirky character that a learner can talk to. It is not yet part of the MVP scope in [section 18 of the brief](product-brief.md#18-mvp-scope).
+
+Still to decide: whether it belongs in the MVP or comes later; its name, personality and look; how its humour adapts when a learner is frustrated; how it stays a tutor rather than a companion (see Q3); its voice, language and accent (see Q5); and its data and cost impact (see Q10 and Q12).
+
+**Why it matters:** a character can keep learners going when they are stuck, but its persona has to sit underneath the teaching rules. A character that "just wants to help" is the one most likely to hand over answers. Keeping the persona separate from the teaching rules keeps this option open, whatever is decided.
+
 ## Resolved
 
 ### Q1. Who is the first user, and who supplies the learning material?

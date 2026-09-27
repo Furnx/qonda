@@ -38,6 +38,13 @@ How do we know the tutor's own working is right, and that it is right when it te
 
 **Why it matters:** a tutor that marks a correct answer as wrong damages both learning and trust. Options include checking answers with code (for example, a computer algebra system) rather than relying only on the LLM's judgement.
 
+**Progress:** for the MVP, correct answers come from the book or its teacher's guide ([brief section 18](product-brief.md#18-mvp-scope)). That settles where the right answer comes from, but not how a learner's answer is compared with it:
+
+- A number with a unit, such as a calculated height, can be compared by code, allowing for different formats, units and rounding. Code can often work out the answer itself as well.
+- A written explanation has to be judged by the AI against the book's answer. Having that answer makes the judgement more reliable, but it can still be wrong.
+
+Still open: how the tutor's own working and explanations are checked.
+
 ### Q8. When may the tutor reveal an answer?
 
 How many attempts count as "sufficient"? Can a teacher configure it? How does the rule hold up when a learner insists "just tell me", or when an uploaded document contains hidden instructions aimed at the AI (prompt injection)?

@@ -20,7 +20,8 @@ Last updated: 2026-09-28, during the second session.
   - Teacher features and material from schools or the Department of Basic Education are out of scope for now. The design must still leave room for them.
   - The platform is mobile-first, with other platforms later.
   - Content is one topic, from one book, for one grade. There are two candidates, listed under "Waiting on the owner".
-- **Open questions:** Q1 and Q4 are resolved, Q6 is narrowed, and Q12 was split out from Q4. Q13 (a tutor character or mascot) was added; the owner is leaning towards a funny, quirky character.
+  - Questions are limited to those with answers in the book or its teacher's guide. The book is the source of truth for what is correct.
+- **Open questions:** Q1 and Q4 are resolved, Q6 and Q7 are narrowed, Q11 has progress on the MVP book's licence, and Q12 was split out from Q4. Q13 (a tutor character or mascot) was added; the owner is leaning towards a funny, quirky character.
 
 ## The plan
 
@@ -48,12 +49,14 @@ Let the owner answer these before offering answers.
 
    Criteria discussed:
    - whether a learner's answers can be checked automatically (see Q7)
+     - Both topics mix question types. Vertical projectile motion is mostly calculations, which code can check. The heart leans on written explanations and diagrams, which the AI has to judge against the book's answer.
    - choosing a topic the owner knows well enough to judge the tutor's teaching
    - an openly licensed book (see Q11)
    - being able to reach real learners in that grade for testing
-2. **Thinking question:** judged on checkable answers, how do the two topics compare? What would the tutor have to check to know whether a learner is right in each?
-3. **Thinking question (feeds step 2):** which part of the MVP loop is technically riskiest, and why?
-4. **Optional understanding check** from the repository setup:
+
+   Once the book is chosen, check that its exercise answers can be used. Siyavula lists a teacher's guide for each book, but their licences have not been checked yet.
+2. **Thinking question (feeds step 2):** which part of the MVP loop is technically riskiest, and why?
+3. **Optional understanding check** from the repository setup:
    - If both `apps/api/.env` and `apps/api/.env.example` are added, which one does git track, and which lines of `.gitignore` decide that?
    - If `.gitattributes` were deleted, where would things break first, and why?
    - If an accepted ADR's decision is later reversed, what happens in `docs/decisions/`, and what must not be done to the old ADR?

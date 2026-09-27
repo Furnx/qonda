@@ -330,7 +330,7 @@ The architecture should be designed so that the AI/LLM provider can potentially 
 
 ## 18. MVP Scope
 
-These decisions narrow the first version. They resolve Q1 and Q4 and narrow Q6 in the [open questions](open-questions.md).
+These decisions narrow the first version. They resolve Q1 and Q4 and narrow Q6 and Q7 in the [open questions](open-questions.md).
 
 ### Primary user
 
@@ -351,6 +351,10 @@ One topic, from one book, for one grade. The shortlist is:
 
 * Life Sciences, Grade 10: the heart.
 * Physical Sciences, Grade 12: vertical projectile motion.
+
+### Questions and answers
+
+The MVP only uses questions whose answers are given in the book or its teacher's guide. The book is the source of truth for what counts as correct. Questions without an answer in the book, which a teacher would otherwise mark, are left out for now. Talking to teachers about how they mark such work comes later.
 
 ### Platform
 

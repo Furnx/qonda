@@ -62,6 +62,15 @@ Can it keep copies of copyrighted textbooks that learners upload? Could openly l
 
 **Why it matters:** this affects storage, whether material can be shared between learners, and where the MVP's starter content comes from.
 
+**Progress:** checked on 2026-09-28 for the MVP's content. Siyavula's textbooks cover both shortlisted topics. Whether their content can be used depends on which copy it comes from:
+
+- Siyavula's branded PDFs and ePubs are CC BY-ND. They may be copied and shared, but "you cannot adapt or change these versions". Lessons generated from them would probably count as adaptations.
+- The same content is also released under CC BY on [Siyavula's website](https://www.siyavula.com/read) (CC BY 3.0) and as unbranded ePubs. Siyavula says these may be adapted "in any way, with the only requirement being to give appropriate credit to Siyavula". The CC BY licence also requires saying that the material was changed.
+- The DBE's *Mind the Gap* study guides are CC BY-NC-SA 3.0. They may not be used commercially, and anything made from them must be released under the same licence.
+- Images and videos embedded from other sources may carry their own licences.
+
+Still open: material that learners upload that is not openly licensed, such as copyrighted textbooks. For CC BY material it doesn't matter whether AI-generated lessons legally count as adaptations, because CC BY allows adaptation either way. For any other material it does matter, and a lawyer's view would be needed.
+
 ### Q12. What data budget and offline support must the mobile experience meet?
 
 Split out from Q4. How much mobile data may a typical session use, including uploading material? Must any of it work offline, or with an unreliable connection?

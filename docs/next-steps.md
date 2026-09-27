@@ -2,7 +2,7 @@
 
 Where the project stands and what comes next. Start here when picking the work back up, whether you are the owner, a collaborator or an AI assistant. Keep this file current as work happens; [CLAUDE.md](../CLAUDE.md) tells AI assistants when to update it.
 
-Last updated: 2026-09-27, after the kick-off session.
+Last updated: 2026-09-28, during the second session.
 
 ## Where things stand
 
@@ -26,24 +26,30 @@ Last updated: 2026-09-27, after the kick-off session.
 
 Each step feeds the next.
 
-0. **Housekeeping.** Open `qonda` as its own VS Code workspace. The owner pushes to GitHub.
 1. **Answer the questions that shape the architecture: Q1, Q4 and Q6.** ← *current step*. Q1 and Q4 are done. Q6 still needs the final topic and book.
 2. **Test the riskiest assumption** with a throwaway script, with no frontend and no database. The language and LLM provider used here are not binding decisions and do not get ADRs.
-3. **Architecture**, following section 17 of the brief: components and how they interact, the MVP loop, risks and a roadmap. The output is `docs/architecture.md` describing the current design, plus an ADR for each technology decision. One point raised for this step: Q13 stays open only if the tutor's persona (name, personality, voice) is kept separate from its teaching rules.
+3. **Architecture**, following section 17 of the brief: components and how they interact, the MVP loop, risks and a roadmap. The output is `docs/architecture.md` describing the current design, plus an ADR for each technology decision. Points raised for this step:
+   - Q13 stays open only if the tutor's persona (name, personality, voice) is kept separate from its teaching rules.
+   - Lessons and quiz questions generated from CC BY material must credit the source and say that it was changed (see Q11). Generated content therefore has to keep track of the material it came from.
 4. **Walking skeleton:** the thinnest version of the MVP loop that runs end to end. For example, one lesson → the learner answers → the tutor responds → the result is saved. Every layer exists but does almost nothing.
 
 ## Waiting on the owner
 
 Let the owner answer these before offering answers.
 
-1. **Pick the MVP topic and book** from the shortlist:
-   - Life Sciences, Grade 10: the heart ("Transport systems in mammals" in CAPS; confirm the grade against the chosen book).
-   - Physical Sciences, Grade 12: vertical projectile motion.
+1. **Pick the MVP topic and book** from the shortlist. Both topics are covered by a Siyavula textbook. Licensing does not rule out either one, as long as the content comes from a CC BY copy rather than Siyavula's branded PDF (see Q11). Details checked on 2026-09-28:
+   - **Life Sciences, Grade 10: the heart.**
+     - CAPS: Grade 10, Term 3, "Transport systems in mammals (Human)".
+     - Siyavula: chapter 7, "Transport systems in animals", of the [Grade 10 Life Sciences book online](https://www.siyavula.com/read/za/life-sciences/grade-10) (CC BY 3.0).
+     - The website is the only working CC BY copy, because the CC BY ePub download is broken.
+   - **Physical Sciences, Grade 12: vertical projectile motion.**
+     - CAPS: Grade 12, Term 1, "Vertical projectile motion in one dimension (1D)".
+     - Siyavula: chapter 3 of the Grade 12 Physical Sciences book, [online](https://www.siyavula.com/read/za/physical-sciences/grade-12/vertical-projectile-motion-in-one-dimension) (CC BY 3.0) or as the unbranded ePub (CC BY).
 
    Criteria discussed:
    - whether a learner's answers can be checked automatically (see Q7)
    - choosing a topic the owner knows well enough to judge the tutor's teaching
-   - an openly licensed book, such as Siyavula's if the licence fits (see Q11)
+   - an openly licensed book (see Q11)
    - being able to reach real learners in that grade for testing
 2. **Thinking question:** judged on checkable answers, how do the two topics compare? What would the tutor have to check to know whether a learner is right in each?
 3. **Thinking question (feeds step 2):** which part of the MVP loop is technically riskiest, and why?

@@ -28,7 +28,7 @@ Last updated: 2026-09-28, during the second session.
 
 Each step feeds the next.
 
-3. **Architecture** ← *current step*, following section 17 of the brief: components and how they interact, the MVP loop, risks and a roadmap. The output is `docs/architecture.md` describing the current design, plus an ADR for each technology decision. Points raised for this step:
+3. **Architecture** ← *current step*, following section 17 of the brief: components and how they interact, the MVP loop, risks and a roadmap. The output is [docs/architecture.md](architecture.md), describing the current design, plus an ADR for each technology decision. The first draft of the building blocks is written and waiting for the owner's review. Points raised for this step:
    - Q13 stays open only if the tutor's persona (name, personality, voice) is kept separate from its teaching rules.
    - Lessons and quiz questions generated from CC BY material must credit the source and say that it was changed (see Q11). Generated content therefore has to keep track of the material it came from.
    - The tutoring hasn't been tested yet, because step 2 is parked. Its teaching rules and the AI provider should therefore be easy to change.
@@ -61,8 +61,9 @@ Each step feeds the next.
 
 Let the owner answer these before offering answers.
 
-1. **Before step 4: pick which topic is built first.** Step 2 was going to inform this, but it is parked.
-2. **Optional understanding check** from the repository setup:
+1. **Review the architecture draft** in [docs/architecture.md](architecture.md), including the three design choices it leaves open.
+2. **Before step 4: pick which topic is built first.** Step 2 was going to inform this, but it is parked.
+3. **Optional understanding check** from the repository setup:
    - If both `apps/api/.env` and `apps/api/.env.example` are added, which one does git track, and which lines of `.gitignore` decide that?
    - If `.gitattributes` were deleted, where would things break first, and why?
    - If an accepted ADR's decision is later reversed, what happens in `docs/decisions/`, and what must not be done to the old ADR?

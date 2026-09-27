@@ -27,7 +27,7 @@ Last updated: 2026-09-28, during the second session.
 
 Each step feeds the next.
 
-2. **Test the riskiest assumption** ← *current step*. This is a throwaway script, with no frontend and no database, run on both MVP topics. The language and LLM provider used here are not binding decisions and do not get ADRs. What exactly to test depends on the owner's answer to the thinking question under "Waiting on the owner". Ideas discussed so far:
+2. **Test the riskiest assumption** ← *current step*. This is a throwaway script, with no frontend and no database, run on both MVP topics. The language and LLM provider used here are not binding decisions and do not get ADRs. The owner picked the tutoring itself, where the AI guides the learner with hints and feedback, as the riskiest part of the loop, because the product rides on it. What exactly to test depends on how the tutoring could fail (see "Waiting on the owner"). Ideas discussed so far:
    - Measure the AI against the books instead of trusting it:
      - Run each chapter's exercises through the model, with and without the chapter attached, and compare the results with the book's answers.
      - Count how often it judges sample learner answers correctly: right answers, wrong answers, and right answers written differently (such as 1 200 m and 1,2 km).
@@ -47,7 +47,7 @@ Each step feeds the next.
 
 Let the owner answer these before offering answers.
 
-1. **Thinking question (feeds step 2):** which part of the MVP loop is technically riskiest, and why?
+1. **Thinking question (feeds step 2):** in what ways could the tutoring fail? Those failure modes decide what step 2 tests.
 2. **Optional understanding check** from the repository setup:
    - If both `apps/api/.env` and `apps/api/.env.example` are added, which one does git track, and which lines of `.gitignore` decide that?
    - If `.gitattributes` were deleted, where would things break first, and why?

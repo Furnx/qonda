@@ -27,16 +27,26 @@ Last updated: 2026-09-28, during the second session.
 
 Each step feeds the next.
 
-2. **Test the riskiest assumption** ← *current step*. This is a throwaway script, with no frontend and no database, run on both MVP topics. The language and LLM provider used here are not binding decisions and do not get ADRs. The owner picked the tutoring itself, where the AI guides the learner with hints and feedback, as the riskiest part of the loop, because the product rides on it. What exactly to test depends on how the tutoring could fail (see "Waiting on the owner"). Ideas discussed so far:
-   - Measure the AI against the books instead of trusting it:
-     - Run each chapter's exercises through the model, with and without the chapter attached, and compare the results with the book's answers.
-     - Count how often it judges sample learner answers correctly: right answers, wrong answers, and right answers written differently (such as 1 200 m and 1,2 km).
-   - For numbers, the AI can read the learner's answer and code can do the comparison. The AI can do both if the test shows it is reliable.
-   - Start with a strong model, so that a failure means the idea doesn't work rather than that the model is too weak. Then try cheaper ones (see Q10).
-   - Getting the content:
+2. **Test the riskiest assumption** ← *current step*. This is a throwaway script, with no frontend and no database, run on both MVP topics. The language and LLM provider used here are not binding decisions and do not get ADRs. The owner picked the tutoring itself, where the AI guides the learner with hints and feedback, as the riskiest part of the loop: the product rides on it, and it can go wrong in many ways.
+   - **Ways the tutoring could fail.** Each one becomes a test with a pass or fail rule:
+     - It gives the answer away too soon, especially when the learner says "just tell me" (Q8).
+     - It misjudges the learner's answer: it marks a right answer wrong or a wrong answer right, or judges the same answer differently each time (Q7).
+     - It gets its own answer wrong (Q7).
+     - Its hints nudge the learner in the wrong direction.
+     - It backs down when a learner insists that a wrong answer is right.
+     - It drifts from the book's terms and methods.
+     - It mocks the learner, or praises everything.
+   - **Checking the results.** The script checks the tutor's own answers, and its verdicts on learner answers, against the book's answers:
+     - It runs each chapter's exercises twice, once with the chapter attached and once without.
+     - It uses sample learner answers that are right, wrong, or right but written differently (such as 1 200 m and 1,2 km).
+     - The owner reviews the transcripts for hint quality and tone.
+   - **Numbers.** The AI can read the learner's answer and code can do the comparison. The AI can do both if the test shows it is reliable.
+   - **Models.** Start with a strong model, so that a failure means the idea doesn't work rather than that the model is too weak. Then try cheaper ones (see Q10).
+   - **Getting the content:**
      - The Grade 12 chapter is available as a CC BY ePub.
      - For Grade 10, the website is the only working CC BY copy; its CC BY ePub download was broken on 2026-09-28.
      - Before relying on the books' answers, check the licences of Siyavula's teacher's guides.
+   - **Next:** the owner chooses the script's language and AI provider, and then the script is planned.
    - The results decide which topic is built first.
 3. **Architecture**, following section 17 of the brief: components and how they interact, the MVP loop, risks and a roadmap. The output is `docs/architecture.md` describing the current design, plus an ADR for each technology decision. Points raised for this step:
    - Q13 stays open only if the tutor's persona (name, personality, voice) is kept separate from its teaching rules.
@@ -47,7 +57,7 @@ Each step feeds the next.
 
 Let the owner answer these before offering answers.
 
-1. **Thinking question (feeds step 2):** in what ways could the tutoring fail? Those failure modes decide what step 2 tests.
+1. **Choose the step 2 script's language and AI provider.** Neither choice binds the real product.
 2. **Optional understanding check** from the repository setup:
    - If both `apps/api/.env` and `apps/api/.env.example` are added, which one does git track, and which lines of `.gitignore` decide that?
    - If `.gitattributes` were deleted, where would things break first, and why?

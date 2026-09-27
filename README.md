@@ -19,6 +19,8 @@ Pre-MVP, in the requirements and architecture phase. There is no application cod
 | [docs/product-brief.md](docs/product-brief.md) | The product brief: vision, requirements and learning philosophy. The source of truth for what is being built. |
 | [docs/open-questions.md](docs/open-questions.md) | Ambiguities and missing requirements that still need answers. |
 | [docs/decisions/](docs/decisions/README.md) | Architecture Decision Records (ADRs): one file per significant decision, with the options considered and the reasoning. |
+| [docs/next-steps.md](docs/next-steps.md) | Current status, the plan, and what is waiting on a decision. Start here when picking the work back up. |
+| [CLAUDE.md](CLAUDE.md) | Instructions for AI coding assistants working in this repository, including how `docs/next-steps.md` is kept current. |
 
 ## How the docs fit together
 

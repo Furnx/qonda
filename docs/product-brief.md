@@ -360,7 +360,7 @@ The content must come from the CC BY versions of these books, not from Siyavula'
 
 The topics are built one after the other:
 
-* An early experiment that tests the riskiest assumption covers both topics, and its results decide which topic is built first.
+* The owner chooses which topic is built first.
 * Adding the second topic should need only new content, not new code.
 * If more people join the team, both topics can be built at the same time.
 

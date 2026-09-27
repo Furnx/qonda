@@ -19,47 +19,49 @@ Last updated: 2026-09-28, during the second session.
   - The team uploads the MVP's test material through that same feature.
   - Teacher features and material from schools or the Department of Basic Education are out of scope for now. The design must still leave room for them.
   - The platform is mobile-first, with other platforms later.
-  - Content is two topics, for breadth: Life Sciences Grade 10 (the heart) and Physical Sciences Grade 12 (vertical projectile motion), from the CC BY versions of Siyavula's textbooks. They are built one after the other, and step 2's results decide which goes first. If more people join, both can be built at the same time.
+  - Content is two topics, for breadth: Life Sciences Grade 10 (the heart) and Physical Sciences Grade 12 (vertical projectile motion), from the CC BY versions of Siyavula's textbooks. They are built one after the other, and the owner picks which goes first. If more people join, both can be built at the same time.
   - Questions are limited to those with answers in the book or its teacher's guide. The book is the source of truth for what is correct.
+- **AI models during development:** free for now, to see how far that goes. The owner's laptop can't run models locally (see the environment notes), so this means a hosted free tier such as Google's Gemini API. Google uses free-tier content to improve its products, so only book content and invented learner answers may go through it, never real learners' data (Q2).
 - **Open questions:** Q1, Q4 and Q6 are resolved, Q7 is narrowed, Q11 has progress on the MVP books' licences, and Q12 was split out from Q4. Q13 (a tutor character or mascot) was added; the owner is leaning towards a funny, quirky character.
 
 ## The plan
 
 Each step feeds the next.
 
-2. **Test the riskiest assumption** ← *current step*. This is a throwaway script, with no frontend and no database, run on both MVP topics. The language and LLM provider used here are not binding decisions and do not get ADRs. The owner picked the tutoring itself, where the AI guides the learner with hints and feedback, as the riskiest part of the loop: the product rides on it, and it can go wrong in many ways.
-   - **Ways the tutoring could fail.** Each one becomes a test with a pass or fail rule:
-     - It gives the answer away too soon, especially when the learner says "just tell me" (Q8).
-     - It misjudges the learner's answer: it marks a right answer wrong or a wrong answer right, or judges the same answer differently each time (Q7).
-     - It gets its own answer wrong (Q7).
-     - Its hints nudge the learner in the wrong direction.
-     - It backs down when a learner insists that a wrong answer is right.
-     - It drifts from the book's terms and methods.
-     - It mocks the learner, or praises everything.
-   - **Checking the results.** The script checks the tutor's own answers, and its verdicts on learner answers, against the book's answers:
-     - It runs each chapter's exercises twice, once with the chapter attached and once without.
-     - It uses sample learner answers that are right, wrong, or right but written differently (such as 1 200 m and 1,2 km).
-     - The owner reviews the transcripts for hint quality and tone.
-   - **Numbers.** The AI can read the learner's answer and code can do the comparison. The AI can do both if the test shows it is reliable.
-   - **Models.** Free for now, to see how far that goes (the owner's choice). Running models locally isn't practical on the owner's laptop (see the environment notes), so this means a hosted free tier such as Google's Gemini API. This has two consequences:
-     - Google uses free-tier content to improve its products, so only book content and invented learner answers may go through it, never real learners' data (Q2).
-     - If a free model fails a test, it won't be clear whether the idea or the model is at fault.
-   - **Getting the content:**
-     - The Grade 12 chapter is available as a CC BY ePub.
-     - For Grade 10, the website is the only working CC BY copy; its CC BY ePub download was broken on 2026-09-28.
-     - Before relying on the books' answers, check the licences of Siyavula's teacher's guides.
-   - **Next:** the owner chooses the script's language, and then the script is planned.
-   - The results decide which topic is built first.
-3. **Architecture**, following section 17 of the brief: components and how they interact, the MVP loop, risks and a roadmap. The output is `docs/architecture.md` describing the current design, plus an ADR for each technology decision. Points raised for this step:
+3. **Architecture** ← *current step*, following section 17 of the brief: components and how they interact, the MVP loop, risks and a roadmap. The output is `docs/architecture.md` describing the current design, plus an ADR for each technology decision. Points raised for this step:
    - Q13 stays open only if the tutor's persona (name, personality, voice) is kept separate from its teaching rules.
    - Lessons and quiz questions generated from CC BY material must credit the source and say that it was changed (see Q11). Generated content therefore has to keep track of the material it came from.
+   - The tutoring hasn't been tested yet, because step 2 is parked. Its teaching rules and the AI provider should therefore be easy to change.
 4. **Walking skeleton:** the thinnest version of the MVP loop that runs end to end, on the first topic. For example, one lesson → the learner answers → the tutor responds → the result is saved. Every layer exists but does almost nothing.
+
+## Parked for later
+
+- **Step 2: test the riskiest assumption.** Parked on 2026-09-28 so the owner can finish setting up the project first. The owner likes the idea and wants to come back to it. Two ways of running it were discussed: a no-code test in Google AI Studio, where the owner plays the learner, or a test program in C# or Java. What has been worked out so far:
+  - The owner picked the tutoring itself, where the AI guides the learner with hints and feedback, as the riskiest part of the loop: the product rides on it, and it can go wrong in many ways.
+  - **Ways the tutoring could fail.** Each one becomes a test with a pass or fail rule:
+    - It gives the answer away too soon, especially when the learner says "just tell me" (Q8).
+    - It misjudges the learner's answer: it marks a right answer wrong or a wrong answer right, or judges the same answer differently each time (Q7).
+    - It gets its own answer wrong (Q7).
+    - Its hints nudge the learner in the wrong direction.
+    - It backs down when a learner insists that a wrong answer is right.
+    - It drifts from the book's terms and methods.
+    - It mocks the learner, or praises everything.
+  - **Checking the results** against the book's answers:
+    - Run each chapter's exercises twice, once with the chapter attached and once without.
+    - Use sample learner answers that are right, wrong, or right but written differently (such as 1 200 m and 1,2 km).
+    - The owner reviews the transcripts for hint quality and tone.
+  - **Numbers.** The AI can read the learner's answer and code can do the comparison. The AI can do both if the test shows it is reliable.
+  - **Models.** Free, as decided for development (see "Decisions so far"). If a free model fails a test, it won't be clear whether the idea or the model is at fault.
+  - **Getting the content:**
+    - The Grade 12 chapter is available as a CC BY ePub.
+    - For Grade 10, the website is the only working CC BY copy; its CC BY ePub download was broken on 2026-09-28.
+    - Before relying on the books' answers, check the licences of Siyavula's teacher's guides.
 
 ## Waiting on the owner
 
 Let the owner answer these before offering answers.
 
-1. **Choose the step 2 script's language.** The owner is comparing C# (.NET) and Java (Spring Boot). The script needs neither web framework, and the choice doesn't bind the real product, but it can be a first step into a likely backend language.
+1. **Before step 4: pick which topic is built first.** Step 2 was going to inform this, but it is parked.
 2. **Optional understanding check** from the repository setup:
    - If both `apps/api/.env` and `apps/api/.env.example` are added, which one does git track, and which lines of `.gitignore` decide that?
    - If `.gitattributes` were deleted, where would things break first, and why?
@@ -73,7 +75,7 @@ These are recorded so the constraints are clear. No recommendation has been made
 |---|---|
 | Web UI | Browsers require TypeScript/JavaScript; the framework is open. Mobile-first narrows it to a responsive web app, an installable web app (PWA) or a native app. |
 | Document processing and answer checking | Loosely constrained. Hosted APIs work from any language, but Python has the strongest libraries (PDF/OCR parsing, SymPy for checking algebra). |
-| Backend API | Open: Python, TypeScript, Java, C# or Go. |
+| Backend API | Open: Python, TypeScript, Java, C# or Go. The owner wants a closer look at Java (Spring Boot) and C# (.NET). |
 | Database | Open, but the data is strongly relational (grade → subject → topic → attempt). |
 | LLM access | A thin interface of our own over provider SDKs, or a library. This is where the brief's "swappable provider" requirement lives. |
 | Repository shape | One repository for all components (monorepo), or one per component. |

@@ -41,12 +41,14 @@ Each step feeds the next.
      - It uses sample learner answers that are right, wrong, or right but written differently (such as 1 200 m and 1,2 km).
      - The owner reviews the transcripts for hint quality and tone.
    - **Numbers.** The AI can read the learner's answer and code can do the comparison. The AI can do both if the test shows it is reliable.
-   - **Models.** Start with a strong model, so that a failure means the idea doesn't work rather than that the model is too weak. Then try cheaper ones (see Q10).
+   - **Models.** Free for now, to see how far that goes (the owner's choice). Running models locally isn't practical on the owner's laptop (see the environment notes), so this means a hosted free tier such as Google's Gemini API. This has two consequences:
+     - Google uses free-tier content to improve its products, so only book content and invented learner answers may go through it, never real learners' data (Q2).
+     - If a free model fails a test, it won't be clear whether the idea or the model is at fault.
    - **Getting the content:**
      - The Grade 12 chapter is available as a CC BY ePub.
      - For Grade 10, the website is the only working CC BY copy; its CC BY ePub download was broken on 2026-09-28.
      - Before relying on the books' answers, check the licences of Siyavula's teacher's guides.
-   - **Next:** the owner chooses the script's language and AI provider, and then the script is planned.
+   - **Next:** the owner chooses the script's language, and then the script is planned.
    - The results decide which topic is built first.
 3. **Architecture**, following section 17 of the brief: components and how they interact, the MVP loop, risks and a roadmap. The output is `docs/architecture.md` describing the current design, plus an ADR for each technology decision. Points raised for this step:
    - Q13 stays open only if the tutor's persona (name, personality, voice) is kept separate from its teaching rules.
@@ -57,7 +59,7 @@ Each step feeds the next.
 
 Let the owner answer these before offering answers.
 
-1. **Choose the step 2 script's language and AI provider.** Neither choice binds the real product.
+1. **Choose the step 2 script's language.** The owner is comparing C# (.NET) and Java (Spring Boot). The script needs neither web framework, and the choice doesn't bind the real product, but it can be a first step into a likely backend language.
 2. **Optional understanding check** from the repository setup:
    - If both `apps/api/.env` and `apps/api/.env.example` are added, which one does git track, and which lines of `.gitignore` decide that?
    - If `.gitattributes` were deleted, where would things break first, and why?
@@ -86,7 +88,8 @@ These are recorded so the constraints are clear. No recommendation has been made
 
 These notes are for the owner's development machine.
 
-- **Installed:** git 2.34, GitHub CLI, Node 22, Python 3.13 (`python`), Java 25 and Docker. .NET is not installed.
+- **Installed:** git 2.34, GitHub CLI, Node 22, Python 3.13 (`python`), Java 25 (Temurin), Maven 3.9 and Docker. .NET, Gradle and Ollama are not installed.
+- **Hardware:** 7.7 GB of RAM, a 2-core Intel Core i3 and integrated graphics. That is too little to run useful AI models locally, and heavy editors such as IntelliJ IDEA or the full Visual Studio will feel slow.
 - **Python launcher:** `py` launches Python 3.11, not 3.13. Use `python`, or give `py` an explicit version (`py -3.13`).
 - **OneDrive:** the repository lives in a OneDrive-synced folder. Once `node_modules` or `.venv` exist, syncing can become slow and cause git "permission denied" errors. Moving the repository outside OneDrive is the usual fix.
 - **GitHub CLI:** `gh auth status` can time out reading the system keyring. Other `gh` commands still work.

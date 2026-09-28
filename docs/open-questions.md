@@ -78,6 +78,8 @@ Split out from Q4. How much mobile data may a typical session use, including upl
 
 **Why it matters:** mobile data is expensive for many South African learners. These limits shape how uploads, lessons and voice features reach the phone.
 
+**Progress:** the owner's judgement, from knowing South African high-school learners (2026-09-28): a one-off download of 1–3 MB, such as a Blazor WebAssembly app's first load, is negligible for them. The data used by every lesson and tutor reply still matters.
+
 ### Q13. Should the tutor have a character, such as a mascot with a voice and a personality?
 
 Raised by the owner, inspired by an AI mascot in Turbo AI. **Current leaning:** yes, a funny, quirky character that a learner can talk to. It is not yet part of the MVP scope in [section 18 of the brief](product-brief.md#18-mvp-scope).

@@ -63,7 +63,7 @@ Each step feeds the next.
 Let the owner answer these before offering answers.
 
 1. **Decide the architecture draft's two open choices** ([docs/architecture.md](architecture.md#choices-for-the-owner)):
-   - **One application or separate services.** The owner asked for unbiased information on the options, which is now in the draft.
+   - **One application or separate services.** The options are laid out in the draft, without a recommendation, as the owner asked. The owner is leaning towards options 2, 3 and 5, which can be combined.
    - **When lessons are generated.** The owner confirmed they come straight from the uploaded material. Still to decide: whether they are built once after upload and stored, or built fresh each time a learner opens one.
 2. **Before step 4: pick which topic is built first.** Step 2 was going to inform this, but it is parked.
 3. **Optional understanding check** from the repository setup:

@@ -97,10 +97,28 @@ There are more than two options. They sit on a spectrum, from everything in one 
 | Option | What it is | Strengths | Costs |
 |---|---|---|---|
 | 1. Plain single application | One program, with the code for all the blocks mixed together. | Quickest to start. One thing to run. | The blocks tangle over time, so the program gets hard to change or split up. |
-| 2. Modular single application | One program, divided into modules with enforced boundaries. | One thing to build, run and deploy. Calls between modules are fast and can't fail on the network. One database. Modules can be split out into services later. | The boundaries rely on discipline and tooling. One language for everything. A crash can take down the whole application, and everything scales together. |
+| 2. Modular single application | One program, divided into modules with enforced boundaries. | One thing to build, run and deploy. Calls between modules are fast and can't fail on the network. One database. Modules can be split out into services later. | The boundaries rely on discipline and tooling. One backend language (see the notes below). A crash can take down the whole application, and everything scales together. |
 | 3. Main application plus a few services | Option 2, with one or two parts split out for a specific reason, such as a Python service for checking maths. | The split-out parts can use the best language for their job. Most of the system stays simple. | Two or three things to deploy and monitor. Calls to the split-out parts go over the network and can fail. |
 | 4. A service per block (microservices) | Each block is its own program, and they talk over the network. | Each part can be written, deployed and scaled on its own. A crash in one needn't take down the others. Suits many teams working in parallel. | About nine things to deploy, monitor and host. Network calls can fail. Data is usually split across services, so questions that span blocks get harder. Heavy to run on the owner's laptop. |
 | 5. Serverless functions | Small functions that a cloud platform runs when a request or event arrives. | No servers to manage. Scales automatically, and can cost almost nothing when traffic is low. | Tied to one cloud provider's platform. Harder to run and debug locally. Slow "cold starts" after quiet periods. |
+
+Notes from the owner's questions:
+
+- **These options mix three separate choices:**
+  - *Structure* is how many programs the backend is.
+  - *Hosting* is where it runs: on a server you manage, on a platform that runs it for you ("serverless"), or on a ready-made backend.
+  - *Repository* is where the code lives.
+
+  Options 5 and 6 are partly hosting choices, so they can be combined with the others. For example, option 2 or 3 can run on a platform that runs whole applications with no servers to manage, such as Google Cloud Run or Azure Container Apps.
+- **Every option can live in one repository**, with a folder per program. Whether to use one repository or several is a separate decision (see "Decisions ahead" in [next-steps](next-steps.md)).
+- **Option 2's "one language"** means one backend language, or languages that share a runtime, such as Java with Kotlin, or C# with F#. The browser app is TypeScript or JavaScript whatever the backend uses.
+- **Option 3 can start as option 2.** Parts are split out when there is a reason, such as needing a Python library. Each split adds its own setup, interface, deployment and logs.
+- **Option 5 is not limited to JavaScript.**
+  - AWS Lambda, Azure Functions and Google Cloud's functions all run Java, C#, Python and JavaScript. Some popular platforms, such as Cloudflare Workers, are JavaScript-first.
+  - Functions have time limits, so long jobs may need splitting into steps.
+  - Java and C# functions start more slowly after quiet periods than JavaScript or Python ones.
+  - Free allowances usually cover a small project's functions, but not necessarily its database and storage.
+- **Option 6's own functions are limited in language.** Supabase's run TypeScript, and Firebase's run JavaScript, TypeScript or Python. Services written separately, in any language, can still use the platform's database and sign-in. Supabase's database is relational (PostgreSQL). Firebase's main databases store documents rather than tables.
 
 What each one teaches:
 

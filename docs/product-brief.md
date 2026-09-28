@@ -364,6 +364,10 @@ The topics are built one after the other:
 * Adding the second topic should need only new content, not new code.
 * If more people join the team, both topics can be built at the same time.
 
+### Proof of concept first
+
+The first deployable version is a proof of concept, used by the owner and the team without real learners. Real learners come once it gains momentum, and the design adapts as needed then. It is still built properly: being a proof of concept is no excuse for poor-quality work.
+
 ### Questions and answers
 
 The MVP only uses questions whose answers are given in the book or its teacher's guide. The book is the source of truth for what counts as correct. Questions without an answer in the book, which a teacher would otherwise mark, are left out for now. Talking to teachers about how they mark such work comes later.

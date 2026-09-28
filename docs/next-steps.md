@@ -63,7 +63,10 @@ Each step feeds the next.
 Let the owner answer these before offering answers.
 
 1. **Decide the architecture draft's two open choices** ([docs/architecture.md](architecture.md#choices-for-the-owner)):
-   - **One application or separate services.** The options are laid out in the draft, without a recommendation, as the owner asked. The owner is leaning towards options 2, 3 and 5, which can be combined.
+   - **One application or separate services.** The options are laid out in the draft, without a recommendation, as the owner asked. The owner now sees options 3, 5 and possibly 6 as the real candidates, leaning towards C# (.NET) and wanting hosting costs close to zero. Facts gathered on 2026-09-28:
+     - AWS Lambda runs .NET 10, and a whole ASP.NET Core app can run as one Lambda function.
+     - Lambda's free allowance is 1 million requests and 400,000 GB-seconds a month.
+     - A relational database is the part that is hard to keep free on AWS once the credits are gone.
    - **When lessons are generated.** The owner confirmed they come straight from the uploaded material. Still to decide: whether they are built once after upload and stored, or built fresh each time a learner opens one.
 2. **Before step 4: pick which topic is built first.** Step 2 was going to inform this, but it is parked.
 3. **Optional understanding check** from the repository setup:
@@ -95,6 +98,7 @@ These are recorded so the constraints are clear. No recommendation has been made
 These notes are for the owner's development machine.
 
 - **Installed:** git 2.34, GitHub CLI, Node 22, Python 3.13 (`python`), Java 25 (Temurin), Maven 3.9 and Docker. .NET, Gradle and Ollama are not installed.
+- **AWS:** the owner has an account on AWS's Free plan: up to $200 in credits. The account closes 6 months after it was opened, or when the credits run out, unless it is upgraded to a paid plan. The Free plan never charges.
 - **Hardware:** 7.7 GB of RAM, a 2-core Intel Core i3 and integrated graphics. That is too little to run useful AI models locally, and heavy editors such as IntelliJ IDEA or the full Visual Studio will feel slow.
 - **Python launcher:** `py` launches Python 3.11, not 3.13. Use `python`, or give `py` an explicit version (`py -3.13`).
 - **OneDrive:** the repository lives in a OneDrive-synced folder. Once `node_modules` or `.venv` exist, syncing can become slow and cause git "permission denied" errors. Moving the repository outside OneDrive is the usual fix.

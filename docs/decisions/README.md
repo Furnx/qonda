@@ -29,3 +29,4 @@ By convention, an accepted ADR is not rewritten. If a decision changes, write a 
 | ADR | Title | Status |
 |---|---|---|
 | [0001](0001-enforce-teaching-rules-with-code-and-instructions.md) | Enforce the tutor's teaching rules with both code and instructions | Accepted |
+| [0002](0002-use-csharp-and-dotnet-for-the-backend.md) | Use C# and .NET for the backend | Accepted |

@@ -39,3 +39,4 @@ By convention, an accepted ADR is not rewritten. If a decision changes, write a 
 | [0009](0009-react-typescript-vite-for-the-learner-app.md) | Build the learner app with React and TypeScript, using Vite | Superseded by ADR-0011 |
 | [0010](0010-ai-gateway-on-microsoft-extensions-ai.md) | Reach AI providers through Qonda's own AI operations, built on Microsoft.Extensions.AI | Accepted |
 | [0011](0011-blazor-webassembly-for-the-learner-app.md) | Build the learner app with Blazor WebAssembly | Accepted |
+| [0012](0012-send-email-through-resend-over-smtp.md) | Send email through Resend over SMTP, from Qonda's own domain | Accepted |

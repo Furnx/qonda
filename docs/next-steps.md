@@ -77,6 +77,7 @@ Let the owner answer these before offering answers.
    - If both `apps/api/.env` and `apps/api/.env.example` are added, which one does git track, and which lines of `.gitignore` decide that?
    - If `.gitattributes` were deleted, where would things break first, and why?
    - If an accepted ADR's decision is later reversed, what happens in `docs/decisions/`, and what must not be done to the old ADR?
+3. **A review of the design process, whenever the owner wants it.** This was the owner's first extensive system design, so they want to go back over every decision, be quizzed, and ask follow-up questions. Each ADR records its options and reasons; [architecture.md](architecture.md) holds the building blocks, risks and roadmap.
 
 ## Decisions ahead (not yet made)
 

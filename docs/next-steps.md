@@ -30,7 +30,7 @@ Last updated: 2026-09-28, during the second session.
 - **Repository:** all code lives in this repository for now, and may be split later if a reason appears ([ADR-0005](decisions/0005-keep-all-code-in-one-repository.md)).
 - **Database:** PostgreSQL. The host is chosen when the proof of concept is deployed, and it won't be Supabase ([ADR-0006](decisions/0006-use-postgresql.md)).
 - **Sign-in:** .NET's own (ASP.NET Core Identity), with accounts stored in PostgreSQL. Emails wait until an email service is chosen ([ADR-0007](decisions/0007-use-aspnet-core-identity.md)).
-- **Learner app:** a web app that can be installed (a PWA) for the proof of concept, with a phone app planned later ([ADR-0008](decisions/0008-pwa-for-the-proof-of-concept.md)).
+- **Learner app:** a web app that can be installed (a PWA) for the proof of concept, with a phone app planned later ([ADR-0008](decisions/0008-pwa-for-the-proof-of-concept.md)). Built with React and TypeScript, using Vite ([ADR-0009](decisions/0009-react-typescript-vite-for-the-learner-app.md)).
 - **Open questions:** Q1, Q4 and Q6 are resolved, Q7 is narrowed, Q8 has progress from ADR-0001, Q11 has progress on the MVP books' licences, and Q12 was split out from Q4. Q13 (a tutor character or mascot) was added; the owner is leaning towards a funny, quirky character.
 
 ## The plan
@@ -82,11 +82,11 @@ These are recorded so the constraints are clear. No recommendation has been made
 
 | Decision | Constraint |
 |---|---|
-| Web UI framework | ← *being decided*. The kind of app is decided: a PWA (ADR-0008). Browsers run JavaScript/TypeScript, or WebAssembly, which is how .NET's Blazor runs C# in the browser at the cost of a bigger first download. The owner knows React and TypeScript. The framework also shapes the later route to a phone app: React leads to wrapping the PWA or React Native, and Blazor to wrapping it or .NET MAUI. |
 | Document processing and answer checking | Loosely constrained. Hosted APIs work from any language, but Python has the strongest libraries (PDF/OCR parsing, SymPy for checking algebra). |
 | Email service | Needed for confirmation and password-reset emails (ADR-0007), and probably for parental consent (Q2). It also needs a domain name set up so the emails don't land in spam. Not needed for the walking skeleton, but the owner expects to need it soon after, so it is next in line once the web UI and LLM access are decided. |
 | Hosting (app and database) | Needed when the proof of concept is deployed; development runs on the laptop. The database is PostgreSQL (ADR-0006). Neon's free tier was checked on 2026-09-28: 0.5 GB, permanent, and no card needed. Costs should stay at zero. The owner is considering AWS Lambda. Lambda runs .NET 10, a whole ASP.NET Core app can run as one function, and the free allowance is 1 million requests and 400,000 GB-seconds a month. The AWS Free plan closes 6 months after the account was opened unless it is upgraded. |
 | LLM access | A thin interface of our own over provider SDKs, or a library. This is where the brief's "swappable provider" requirement lives. Before real learners use the tutor, it needs a model whose terms allow learners' data, which a free tier that trains on its inputs does not (Q2). |
+
 ## Working agreements
 
 - **The owner commits and pushes.** Assistants prepare changes, but do not commit or push.
@@ -101,5 +101,5 @@ These notes are for the owner's development machine.
 - **AWS:** the owner has an account on AWS's Free plan: up to $200 in credits. The account closes 6 months after it was opened, or when the credits run out, unless it is upgraded to a paid plan. The Free plan never charges.
 - **Hardware:** 7.7 GB of RAM, a 2-core Intel Core i3 and integrated graphics. That is too little to run useful AI models locally, and heavy editors such as IntelliJ IDEA or the full Visual Studio will feel slow.
 - **Python launcher:** `py` launches Python 3.11, not 3.13. Use `python`, or give `py` an explicit version (`py -3.13`).
-- **OneDrive:** the repository lives in a OneDrive-synced folder. Once `node_modules` or `.venv` exist, syncing can become slow and cause git "permission denied" errors. Moving the repository outside OneDrive is the usual fix.
+- **OneDrive:** the repository lives in a OneDrive-synced folder. Once `node_modules` or `.venv` exist, syncing can become slow and cause git "permission denied" errors. Moving the repository outside OneDrive is the usual fix. The owner will do that if the problem appears (decided on 2026-09-28).
 - **GitHub CLI:** `gh auth status` can time out reading the system keyring. Other `gh` commands still work.

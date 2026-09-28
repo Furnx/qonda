@@ -36,3 +36,4 @@ By convention, an accepted ADR is not rewritten. If a decision changes, write a 
 | [0006](0006-use-postgresql.md) | Use PostgreSQL as the database | Accepted |
 | [0007](0007-use-aspnet-core-identity.md) | Use .NET's own sign-in (ASP.NET Core Identity) | Accepted |
 | [0008](0008-pwa-for-the-proof-of-concept.md) | Build the learner app as a web app (PWA) for the proof of concept, with a phone app later | Accepted |
+| [0009](0009-react-typescript-vite-for-the-learner-app.md) | Build the learner app with React and TypeScript, using Vite | Accepted |

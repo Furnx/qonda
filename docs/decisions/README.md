@@ -33,3 +33,4 @@ By convention, an accepted ADR is not rewritten. If a decision changes, write a 
 | [0003](0003-build-lessons-once-after-upload.md) | Build lessons once after upload and keep them | Accepted |
 | [0004](0004-one-modular-backend-split-only-when-needed.md) | Build the backend as one modular application, and split parts out only when needed | Accepted |
 | [0005](0005-keep-all-code-in-one-repository.md) | Keep all the code in one repository | Accepted |
+| [0006](0006-use-postgresql.md) | Use PostgreSQL as the database | Accepted |

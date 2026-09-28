@@ -28,6 +28,7 @@ Last updated: 2026-09-28, during the second session.
 - **Lessons:** built once, in the background after an upload, and stored. Adapting to each learner happens in the tutoring ([ADR-0003](decisions/0003-build-lessons-once-after-upload.md)).
 - **Backend structure:** one C# application with modules that match the building blocks. A part is split out into its own service only when there is a concrete reason ([ADR-0004](decisions/0004-one-modular-backend-split-only-when-needed.md)).
 - **Repository:** all code lives in this repository for now, and may be split later if a reason appears ([ADR-0005](decisions/0005-keep-all-code-in-one-repository.md)).
+- **Database:** PostgreSQL. The host is chosen when the proof of concept is deployed, and it won't be Supabase ([ADR-0006](decisions/0006-use-postgresql.md)).
 - **Open questions:** Q1, Q4 and Q6 are resolved, Q7 is narrowed, Q8 has progress from ADR-0001, Q11 has progress on the MVP books' licences, and Q12 was split out from Q4. Q13 (a tutor character or mascot) was added; the owner is leaning towards a funny, quirky character.
 
 ## The plan
@@ -81,9 +82,8 @@ These are recorded so the constraints are clear. No recommendation has been made
 |---|---|
 | Web UI | Browsers require TypeScript/JavaScript; the framework is open. Mobile-first narrows it to a responsive web app, an installable web app (PWA) or a native app. |
 | Document processing and answer checking | Loosely constrained. Hosted APIs work from any language, but Python has the strongest libraries (PDF/OCR parsing, SymPy for checking algebra). |
-| Database | Open, but the data is strongly relational (grade → subject → topic → attempt). Costs should stay at zero: a relational database is hard to keep free on AWS once the credits are gone. The owner is considering Supabase's free tier, which is PostgreSQL. |
-| Sign-in | Build it, or use a ready-made service. Handling passwords is security-sensitive. The owner is considering Supabase's sign-in, alongside its database. |
-| Hosting | Needed only once real learners use Qonda; development runs on the laptop. Costs should stay at zero. The owner is considering AWS Lambda. Lambda runs .NET 10, a whole ASP.NET Core app can run as one function, and the free allowance is 1 million requests and 400,000 GB-seconds a month. The AWS Free plan closes 6 months after the account was opened unless it is upgraded. |
+| Sign-in | Build it with .NET's own system, or use a ready-made service. Handling passwords is security-sensitive. Supabase is ruled out. |
+| Hosting (app and database) | Needed when the proof of concept is deployed; development runs on the laptop. The database is PostgreSQL (ADR-0006). Neon's free tier was checked on 2026-09-28: 0.5 GB, permanent, and no card needed. Costs should stay at zero. The owner is considering AWS Lambda. Lambda runs .NET 10, a whole ASP.NET Core app can run as one function, and the free allowance is 1 million requests and 400,000 GB-seconds a month. The AWS Free plan closes 6 months after the account was opened unless it is upgraded. |
 | LLM access | A thin interface of our own over provider SDKs, or a library. This is where the brief's "swappable provider" requirement lives. Before real learners use the tutor, it needs a model whose terms allow learners' data, which a free tier that trains on its inputs does not (Q2). |
 ## Working agreements
 

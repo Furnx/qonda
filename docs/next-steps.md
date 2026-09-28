@@ -26,6 +26,7 @@ Last updated: 2026-09-28, during the second session.
 - **Teaching rules:** enforced by a mix of code and instructions to the AI, with the uploaded material as the single source of truth ([ADR-0001](decisions/0001-enforce-teaching-rules-with-code-and-instructions.md)).
 - **Lessons:** built once, in the background after an upload, and stored. Adapting to each learner happens in the tutoring ([ADR-0003](decisions/0003-build-lessons-once-after-upload.md)).
 - **Backend structure:** one C# application with modules that match the building blocks. A part is split out into its own service only when there is a concrete reason ([ADR-0004](decisions/0004-one-modular-backend-split-only-when-needed.md)).
+- **Repository:** all code lives in this repository for now, and may be split later if a reason appears ([ADR-0005](decisions/0005-keep-all-code-in-one-repository.md)).
 - **Open questions:** Q1, Q4 and Q6 are resolved, Q7 is narrowed, Q8 has progress from ADR-0001, Q11 has progress on the MVP books' licences, and Q12 was split out from Q4. Q13 (a tutor character or mascot) was added; the owner is leaning towards a funny, quirky character.
 
 ## The plan
@@ -83,8 +84,6 @@ These are recorded so the constraints are clear. No recommendation has been made
 | Sign-in | Build it, or use a ready-made service. Handling passwords is security-sensitive. The owner is considering Supabase's sign-in, alongside its database. |
 | Hosting | Needed only once real learners use Qonda; development runs on the laptop. Costs should stay at zero. The owner is considering AWS Lambda. Lambda runs .NET 10, a whole ASP.NET Core app can run as one function, and the free allowance is 1 million requests and 400,000 GB-seconds a month. The AWS Free plan closes 6 months after the account was opened unless it is upgraded. |
 | LLM access | A thin interface of our own over provider SDKs, or a library. This is where the brief's "swappable provider" requirement lives. Before real learners use the tutor, it needs a model whose terms allow learners' data, which a free tier that trains on its inputs does not (Q2). |
-| Repository shape | One repository for all components (monorepo), or one per component. |
-
 ## Working agreements
 
 - **The owner commits and pushes.** Assistants prepare changes, but do not commit or push.

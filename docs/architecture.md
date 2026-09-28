@@ -107,6 +107,7 @@ By a mix of code and instructions to the AI, as long as the uploaded material st
 ## Room for later
 
 - **Teachers, schools and the Department of Basic Education** (brief section 12). Accounts gain roles, and material can be shared more widely: with a class, a school or everyone. The curriculum catalogue is already data.
+- **An internal tool for the team.** It is used to review lessons before learners see them ([ADR-0003](decisions/0003-build-lessons-once-after-upload.md)), and later it grows into tools for teachers. Its framework is open. Its users are on desktops, so download size matters less than it does for the learner app.
 - **Voice** (brief section 8). Speech in and out would be added to the learner app and the AI gateway. The persona is already separate from the teaching rules.
 - **AI-written questions** (Q7). Each one needs a checked answer before a learner sees it.
 - **Adaptive teaching** (brief section 5). The progress tracker already records every attempt and hint, which later adaptation can learn from.

@@ -13,6 +13,7 @@ These come from the [product brief](product-brief.md) and the decisions made so 
 - **Teaching rules and persona are separate.** The rules decide what the tutor does next. The persona only decides how it sounds (Q13).
 - **Curriculum and content are data, not code** (brief section 10). Adding the second MVP topic should need new content only.
 - **The AI provider can be swapped** (brief section 17). During development the models run on free tiers, so no real learner's data may reach them (Q2).
+- **The app doesn't know where it runs.** Everything specific to the host, such as the server setup, the deploy workflow and HTTPS, is kept in one place. The app reads settings such as the database address from configuration, not from code. Changing hosts then touches only that place and the settings ([ADR-0013](decisions/0013-host-on-an-always-free-oracle-server.md)).
 - **Temporary and lasting memory are kept apart** (brief section 9). A tutoring conversation is temporary context. What a learner has mastered is lasting progress.
 - **Everything generated remembers its source.** Lessons and questions record the passage they came from, so they can credit it as the CC BY licence requires (Q11).
 - **Room for teachers, schools and the Department of Basic Education later** (brief section 12), without building any of it now.

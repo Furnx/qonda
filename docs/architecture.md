@@ -146,7 +146,7 @@ No dates: it moves at the owner's pace. Each stage ends with something that work
 
 1. **Finish the design.** Done on 2026-09-28: the risks and this roadmap were reviewed, and hosting was decided ([ADR-0013](decisions/0013-host-on-an-always-free-oracle-server.md)).
 2. **Walking skeleton (step 4).** Sign up for Oracle and create the server, to find out early whether Johannesburg has capacity. Install .NET. Set up the repository layout. Then build the thinnest end-to-end path, *deployed*: sign in → one hand-written lesson → answer one question → a tutor reply through the AI gateway → the attempt saved. It also needs automated builds.
-3. **First topic, end to end (the proof of concept).** Pick the first topic, then build:
+3. **First topic, end to end (the proof of concept).** The first topic is the heart (Life Sciences Grade 10). Build:
    - material intake for its CC BY chapter;
    - lessons built after upload, reviewed by the team;
    - a question bank with the book's answers;

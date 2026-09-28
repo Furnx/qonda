@@ -20,7 +20,7 @@ Last updated: 2026-09-28, during the second session.
   - The team uploads the MVP's test material through that same feature.
   - Teacher features and material from schools or the Department of Basic Education are out of scope for now. The design must still leave room for them.
   - The platform is mobile-first, with other platforms later.
-  - Content is two topics, for breadth: Life Sciences Grade 10 (the heart) and Physical Sciences Grade 12 (vertical projectile motion), from the CC BY versions of Siyavula's textbooks. They are built one after the other, and the owner picks which goes first. If more people join, both can be built at the same time.
+  - Content is two topics, for breadth: Life Sciences Grade 10 (the heart) and Physical Sciences Grade 12 (vertical projectile motion), from the CC BY versions of Siyavula's textbooks. They are built one after the other, starting with the heart. If more people join, both can be built at the same time.
   - Questions are limited to those with answers in the book or its teacher's guide. The book is the source of truth for what is correct.
   - The first deployable version is a proof of concept used by the owner and the team, without real learners. Real learners come once it gains momentum. It is still built properly, not as throwaway work.
 - **AI models during development:** free for now, to see how far that goes. The owner's laptop can't run models locally (see the environment notes), so this means a hosted free tier such as Google's Gemini API. Google uses free-tier content to improve its products, so only book content and invented learner answers may go through it, never real learners' data (Q2). The owner wants costs kept at zero. But once real learners use the tutor, their answers reach the AI, so testing with real learners will need a model whose terms allow that. That may cost money (see "Decisions ahead").
@@ -41,7 +41,7 @@ Last updated: 2026-09-28, during the second session.
 
 Each step feeds the next.
 
-4. **Walking skeleton** ← *next step*, once the owner picks the first topic (see "Waiting on the owner"). The thinnest version of the MVP loop that runs end to end, on the first topic, and deployed to the Oracle server from day one. For example, one lesson → the learner answers → the tutor responds → the result is saved. Every layer exists but does almost nothing.
+4. **Walking skeleton** ← *current step*. The thinnest version of the MVP loop that runs end to end, on the heart, and deployed to the Oracle server from day one. For example, one lesson → the learner answers → the tutor responds → the result is saved. Every layer exists but does almost nothing.
    - It starts with signing up for Oracle, with Johannesburg as the home region, and creating the server. Whether Johannesburg has capacity for always-free Arm servers is unconfirmed, so this is done first ([ADR-0013](decisions/0013-host-on-an-always-free-oracle-server.md)).
    - The [roadmap](architecture.md#roadmap) lists the rest of this step and the stages after it.
 
@@ -72,12 +72,11 @@ Each step feeds the next.
 
 Let the owner answer these before offering answers.
 
-1. **Before step 4: pick which topic is built first.** Step 2 was going to inform this, but it is parked.
-2. **Optional understanding check** from the repository setup:
+1. **Optional understanding check** from the repository setup:
    - If both `apps/api/.env` and `apps/api/.env.example` are added, which one does git track, and which lines of `.gitignore` decide that?
    - If `.gitattributes` were deleted, where would things break first, and why?
    - If an accepted ADR's decision is later reversed, what happens in `docs/decisions/`, and what must not be done to the old ADR?
-3. **A review of the design process, whenever the owner wants it.** This was the owner's first extensive system design, so they want to go back over every decision, be quizzed, and ask follow-up questions. Each ADR records its options and reasons; [architecture.md](architecture.md) holds the building blocks, risks and roadmap.
+2. **A review of the design process, whenever the owner wants it.** This was the owner's first extensive system design, so they want to go back over every decision, be quizzed, and ask follow-up questions. Each ADR records its options and reasons; [architecture.md](architecture.md) holds the building blocks, risks and roadmap.
 
 ## Decisions ahead (not yet made)
 

@@ -43,6 +43,7 @@ Each step feeds the next.
 
 4. **Walking skeleton** ← *current step*. The thinnest version of the MVP loop that runs end to end, on the heart, and deployed to the Oracle server from day one. For example, one lesson → the learner answers → the tutor responds → the result is saved. Every layer exists but does almost nothing.
    - It starts with signing up for Oracle, with Johannesburg as the home region, and creating the server. Whether Johannesburg has capacity for always-free Arm servers is unconfirmed, so this is done first ([ADR-0013](decisions/0013-host-on-an-always-free-oracle-server.md)).
+   - Also needed during this step: a free Gemini API key for the tutor's reply, and the domain, bought before deploying. The PWA and sign-in cookies need HTTPS, which is set up for the domain.
    - The [roadmap](architecture.md#roadmap) lists the rest of this step and the stages after it.
 
 ## Parked for later

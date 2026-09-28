@@ -2,7 +2,7 @@
 
 How Qonda is put together: the main building blocks, what each one is responsible for, and how the MVP loop moves through them. This file describes the current design. The reasoning behind significant decisions is recorded in the [ADRs](decisions/README.md).
 
-**Status:** first draft, 2026-09-28. All three of its design choices have been decided. The building blocks are technology-neutral. The technologies chosen for them are summarised under "Technology", and each has an ADR explaining why. Risks and a roadmap were drafted on 2026-09-28 and are waiting for the owner's review.
+**Status:** first draft, 2026-09-28. All three of its design choices have been decided. The building blocks are technology-neutral. The technologies chosen for them are summarised under "Technology", and each has an ADR explaining why. The risks and the roadmap were accepted by the owner on 2026-09-28, to be added to as new ones come up.
 
 ## Design principles
 

@@ -35,3 +35,4 @@ By convention, an accepted ADR is not rewritten. If a decision changes, write a 
 | [0005](0005-keep-all-code-in-one-repository.md) | Keep all the code in one repository | Accepted |
 | [0006](0006-use-postgresql.md) | Use PostgreSQL as the database | Accepted |
 | [0007](0007-use-aspnet-core-identity.md) | Use .NET's own sign-in (ASP.NET Core Identity) | Accepted |
+| [0008](0008-pwa-for-the-proof-of-concept.md) | Build the learner app as a web app (PWA) for the proof of concept, with a phone app later | Accepted |

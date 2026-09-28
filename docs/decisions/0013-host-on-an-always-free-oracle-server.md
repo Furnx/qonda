@@ -80,8 +80,8 @@ A server that stays on, with everything running on it in Docker.
   - The owner runs the server: updates, firewalls, HTTPS, deploys, monitoring, backups and security.
   - **One machine.** If it fails, or the account is closed, everything goes at once. Free accounts being closed without explanation is widely reported, but the reports are anecdotes.
   - The Arm processor means Docker images must be built for Arm.
-  - The 30-day trial that comes with sign-up can catch resources that aren't Always Free. For example, if Object Storage holds more than 20 GB when the trial ends, all of it is deleted.
-  - Sign-up reportedly needs a card to verify identity, though it isn't charged. This is unverified.
+  - The 30-day trial that comes with sign-up ($300 of credit) can catch resources that aren't Always Free. When it ends, paid resources are reclaimed, and A1 servers beyond the always-free limits are deleted after 30 days. If Object Storage holds more than 20 GB, all of it is deleted.
+  - Sign-up needs a card, and usually a mobile number, for verification. Oracle says the card is not charged unless the account is upgraded.
 
 ### Option 5: Render's free plan
 

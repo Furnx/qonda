@@ -94,7 +94,7 @@ The draft started with three design choices, and all three are now decided. The 
 
 One C# application, divided into modules that match the building blocks, with enforced boundaries between them. A part is split out into its own service only when there is a concrete reason, such as needing a library that only another language has ([ADR-0004](decisions/0004-one-modular-backend-split-only-when-needed.md)).
 
-Where the application runs, and which ready-made pieces it uses, are separate decisions. The owner is considering AWS Lambda for hosting, and Supabase for the database and sign-in.
+Where the application runs was decided separately: in Docker on an always-free Oracle Cloud server ([ADR-0013](decisions/0013-host-on-an-always-free-oracle-server.md)).
 
 ### 2. When are lessons and questions generated? (decided)
 
@@ -112,14 +112,14 @@ A summary of what was chosen. The reasons, and the options that lost, are in the
 |---|---|---|
 | Backend | C# on .NET 10, as one application with modules that match the building blocks | [0002](decisions/0002-use-csharp-and-dotnet-for-the-backend.md), [0004](decisions/0004-one-modular-backend-split-only-when-needed.md) |
 | Learner app | Blazor WebAssembly, built as an installable web app (PWA). A phone app comes later | [0008](decisions/0008-pwa-for-the-proof-of-concept.md), [0011](decisions/0011-blazor-webassembly-for-the-learner-app.md) |
-| Database | PostgreSQL, through Entity Framework Core | [0006](decisions/0006-use-postgresql.md) |
+| Database | PostgreSQL, through Entity Framework Core, on the same server as the backend | [0006](decisions/0006-use-postgresql.md), [0013](decisions/0013-host-on-an-always-free-oracle-server.md) |
 | Sign-in | ASP.NET Core Identity, with accounts in PostgreSQL | [0007](decisions/0007-use-aspnet-core-identity.md) |
 | AI gateway | Qonda's own AI operations, built on Microsoft.Extensions.AI. Gemini's free tier during development | [0010](decisions/0010-ai-gateway-on-microsoft-extensions-ai.md) |
 | Email | Resend, sent through SMTP with MailKit, from Qonda's own domain | [0012](decisions/0012-send-email-through-resend-over-smtp.md) |
 | Teaching rules | Enforced by a mix of code and instructions to the AI | [0001](decisions/0001-enforce-teaching-rules-with-code-and-instructions.md) |
 | Lessons | Built once, in the background after an upload, and stored | [0003](decisions/0003-build-lessons-once-after-upload.md) |
 | Code | One repository | [0005](decisions/0005-keep-all-code-in-one-repository.md) |
-| Hosting | Not decided yet. It is decided before the walking skeleton, which is deployed from day one | — |
+| Hosting | An always-free Oracle Cloud server in Johannesburg, running the backend and PostgreSQL in Docker, and keeping uploads on its disk | [0013](decisions/0013-host-on-an-always-free-oracle-server.md) |
 
 ## Risks
 
@@ -128,12 +128,12 @@ Ordered from most to least serious for the proof of concept.
 | Risk | Why it matters | What the design already does | Still needed |
 |---|---|---|---|
 | **The tutor teaches badly.** It gives answers away, misjudges answers, gets its own answers wrong, hints in the wrong direction or backs down (Q7, Q8) | The owner picked this as the riskiest part: the product rides on it. It hasn't been tested, because step 2 is parked | Teaching rules partly in code (ADR-0001); a separate answer checker; the material as the single source of truth; a provider that can be swapped (ADR-0010) | The conversation tests from the parked step 2, before real learners |
-| **Free tiers change or end.** Gemini, Neon, Resend, and the AWS Free plan after 6 months | A service changing its terms could stop Qonda or cost money | Portable choices: PostgreSQL, SMTP and `IChatClient`, so each can be swapped with a settings change | Check the terms again before each milestone. Set budget alerts on anything with a card attached |
+| **Free tiers change or end.** Gemini, Oracle's Always Free and Resend | A service changing its terms could stop Qonda or cost money | Portable choices: Docker, PostgreSQL, SMTP and `IChatClient`, so each can be moved or swapped without rewriting code | Check the terms again before each milestone. Set budget alerts on anything with a card attached |
 | **A free AI model is too weak or too limited** | Poor tutoring from a weak model looks like a failure of the idea | Swapping the model is a setup change (ADR-0010) | A small paid test if results are unclear |
 | **Uploaded material isn't understood well.** Diagrams (important for the heart), and exercises and answers not found reliably | Lessons and answer checks are only as good as what intake extracts | Start with clean CC BY web and ePub chapters. The team reviews lessons (ADR-0003). A Python service is allowed if needed (ADR-0004) | Check the licences of the teacher's guides. Decide on document processing when intake is built |
 | **Slow start-up on budget phones** (ADR-0011) | Learners on slow phones wait on every cold start | Skeleton loaders, trimming, and prerendering as an option | Measure on a budget phone, and set a performance budget (Q12) |
-| **Sleeping services add up** | After a quiet spell, Lambda's cold start, Neon waking up and Blazor starting could stack into a noticeable delay | Each is small on its own | Measure the first request after idle time once hosting is chosen |
-| **Learners' personal data and safety** (Q2, Q3) | Most learners are under 18. POPIA consent, where data is stored, and safeguarding must be solved before real learners | A proof of concept without real learners (brief section 18). The free-tier data rule is enforced in the AI gateway | Answer Q2 and Q3, and check where Neon, Resend and the AI provider store data, before real learners |
+| **Running our own server** ([ADR-0013](decisions/0013-host-on-an-always-free-oracle-server.md)). Oracle may stop it when idle, an always-free server may not be available in Johannesburg, and security, updates and backups are the owner's job | Everything, including the database, is on one machine | Everything runs in Docker, so the app can be rebuilt or moved. The account is never charged | Create the server early in step 4 to test capacity. Keep its setup in the repository. Add an uptime monitor. Back up the database outside Oracle before real learners |
+| **Learners' personal data and safety** (Q2, Q3) | Most learners are under 18. POPIA consent, where data is stored, and safeguarding must be solved before real learners | A proof of concept without real learners (brief section 18). The free-tier data rule is enforced in the AI gateway | Answer Q2 and Q3, and check where Resend and the AI provider store data, before real learners |
 | **Licensing and credit** (Q11) | CC BY requires credit and a note that the material was changed | Everything generated records its source (ADR-0003) | Show the credit wherever lessons appear |
 | **Security mistakes.** Qonda's own sign-in, and hidden instructions in uploaded material (Q8) | A breach, or a tutor manipulated by a document | Identity's defaults and lockout. Material is treated as material, never as instructions. The answer isn't given to the AI until the rules allow it | Keep .NET updated, and include manipulation cases in the tutor tests |
 | **One developer, learning a new stack** | C#, .NET and Blazor are new to the owner, and it's easy to stall | Small steps, a walking skeleton first, and explanations as new concepts appear | Keep milestones small, and review the roadmap as things are learned |
@@ -143,8 +143,8 @@ Ordered from most to least serious for the proof of concept.
 
 No dates: it moves at the owner's pace. Each stage ends with something that works.
 
-1. **Finish the design.** Review the risks and this roadmap, then decide hosting, including whether to stay with AWS.
-2. **Walking skeleton (step 4).** Install .NET. Set up the repository layout. Then build the thinnest end-to-end path, *deployed*: sign in → one hand-written lesson → answer one question → a tutor reply through the AI gateway → the attempt saved. It also needs automated builds.
+1. **Finish the design.** Done on 2026-09-28: the risks and this roadmap were reviewed, and hosting was decided ([ADR-0013](decisions/0013-host-on-an-always-free-oracle-server.md)).
+2. **Walking skeleton (step 4).** Sign up for Oracle and create the server, to find out early whether Johannesburg has capacity. Install .NET. Set up the repository layout. Then build the thinnest end-to-end path, *deployed*: sign in → one hand-written lesson → answer one question → a tutor reply through the AI gateway → the attempt saved. It also needs automated builds.
 3. **First topic, end to end (the proof of concept).** Pick the first topic, then build:
    - material intake for its CC BY chapter;
    - lessons built after upload, reviewed by the team;
@@ -154,7 +154,7 @@ No dates: it moves at the owner's pace. Each stage ends with something that work
    - a quiz and progress.
 4. **Tutor quality.** Resume the parked step 2 conversation tests. Adjust which rules sit in code and which in instructions (ADR-0001). Measure start-up on a budget phone.
 5. **Second topic.** Content only, with no new code. That proves the curriculum and content really are data (brief section 10).
-6. **Ready for real learners.** Answer Q2, Q3 and Q9. Choose an AI model whose terms allow learners' data. Add email delivery reports and parental-consent emails. Estimate the cost of a session (Q10). Plan hosting beyond the AWS Free plan.
+6. **Ready for real learners.** Answer Q2, Q3 and Q9. Choose an AI model whose terms allow learners' data. Add email delivery reports and parental-consent emails. Estimate the cost of a session (Q10). Back up the database outside Oracle, and decide whether one server is still reliable enough ([ADR-0013](decisions/0013-host-on-an-always-free-oracle-server.md)).
 7. **Later:** the items under "Room for later", plus the tutor character (Q13).
 
 ## Room for later

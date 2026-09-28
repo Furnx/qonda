@@ -8,7 +8,8 @@ Last updated: 2026-09-28, during the second session.
 
 - The repository foundation is in place: [README](../README.md), [product brief](product-brief.md), [open questions](open-questions.md), and the [ADR guide and template](decisions/README.md).
 - The GitHub remote is the private repository `Furnx/qonda`, connected as `origin` over SSH.
-- The main stack is chosen: C# and .NET throughout, with a Blazor WebAssembly learner app, PostgreSQL, .NET's own sign-in, and Gemini behind the AI gateway (see "Decisions so far"). Hosting and the email service are still open. There is no application code yet.
+- Step 3, the architecture, is finished: see [architecture.md](architecture.md) and the [ADRs](decisions/README.md).
+- The main stack and hosting are chosen: C# and .NET throughout, with a Blazor WebAssembly learner app, PostgreSQL, .NET's own sign-in, Gemini behind the AI gateway, Resend for email, and an always-free Oracle Cloud server (see "Decisions so far"). There is no application code yet.
 - Run `git status` and `git log` to see what has been committed and pushed.
 
 ## Decisions so far
@@ -28,22 +29,21 @@ Last updated: 2026-09-28, during the second session.
 - **Lessons:** built once, in the background after an upload, and stored. Adapting to each learner happens in the tutoring ([ADR-0003](decisions/0003-build-lessons-once-after-upload.md)).
 - **Backend structure:** one C# application with modules that match the building blocks. A part is split out into its own service only when there is a concrete reason ([ADR-0004](decisions/0004-one-modular-backend-split-only-when-needed.md)).
 - **Repository:** all code lives in this repository for now, and may be split later if a reason appears ([ADR-0005](decisions/0005-keep-all-code-in-one-repository.md)).
-- **Database:** PostgreSQL. The host is chosen when the proof of concept is deployed, and it won't be Supabase ([ADR-0006](decisions/0006-use-postgresql.md)).
-- **Sign-in:** .NET's own (ASP.NET Core Identity), with accounts stored in PostgreSQL. Emails wait until an email service is chosen ([ADR-0007](decisions/0007-use-aspnet-core-identity.md)).
+- **Database:** PostgreSQL, on the same server as the app, not on Supabase or Neon ([ADR-0006](decisions/0006-use-postgresql.md), [ADR-0013](decisions/0013-host-on-an-always-free-oracle-server.md)).
+- **Sign-in:** .NET's own (ASP.NET Core Identity), with accounts stored in PostgreSQL ([ADR-0007](decisions/0007-use-aspnet-core-identity.md)). Its emails go through Resend.
 - **Learner app:** a web app that can be installed (a PWA) for the proof of concept, with a phone app planned later ([ADR-0008](decisions/0008-pwa-for-the-proof-of-concept.md)). Built with Blazor WebAssembly, so C# runs across the whole stack. This replaces the earlier React choice ([ADR-0011](decisions/0011-blazor-webassembly-for-the-learner-app.md), superseding [ADR-0009](decisions/0009-react-typescript-vite-for-the-learner-app.md)). Skeleton loaders soften start-up on slower phones.
 - **LLM access:** the rest of the backend uses a few Qonda-specific AI operations, which the AI gateway builds on Microsoft.Extensions.AI (`IChatClient`). Gemini sits behind it for now ([ADR-0010](decisions/0010-ai-gateway-on-microsoft-extensions-ai.md)).
 - **Email:** Resend, sent through SMTP (MailKit) from a domain the owner buys; delivery reports (webhooks) are added later ([ADR-0012](decisions/0012-send-email-through-resend-over-smtp.md)).
+- **Hosting:** an always-free Oracle Cloud server with Johannesburg as the home region, running the backend and PostgreSQL in Docker. It stays on Always Free, not Pay As You Go. The owner runs the server and accepts the risks of idle reclamation and limited capacity. The ADR lists the hosts to move to if needed ([ADR-0013](decisions/0013-host-on-an-always-free-oracle-server.md)).
 - **Open questions:** Q1, Q4 and Q6 are resolved, Q7 is narrowed, Q8 has progress from ADR-0001, Q11 has progress on the MVP books' licences, and Q12 was split out from Q4. Q13 (a tutor character or mascot) was added; the owner is leaning towards a funny, quirky character.
 
 ## The plan
 
 Each step feeds the next.
 
-3. **Architecture** ← *current step*, following section 17 of the brief: components and how they interact, the MVP loop, risks and a roadmap. The output is [docs/architecture.md](architecture.md), describing the current design, plus an ADR for each technology decision. The first draft of the building blocks is written, and all three of its design choices are decided (ADR-0001, ADR-0003 and ADR-0004). The technology decisions needed so far are made. The risks and roadmap are accepted, and will be added to as new ones come up. **Hosting is being decided now**, as the last decision before step 4 (see "Decisions ahead"). The [roadmap](architecture.md#roadmap) shows the stages beyond step 4. Points raised for this step:
-   - Q13 stays open only if the tutor's persona (name, personality, voice) is kept separate from its teaching rules.
-   - Lessons and quiz questions generated from CC BY material must credit the source and say that it was changed (see Q11). Generated content therefore has to keep track of the material it came from.
-   - The tutoring hasn't been tested yet, because step 2 is parked. Its teaching rules and the AI provider should therefore be easy to change.
-4. **Walking skeleton:** the thinnest version of the MVP loop that runs end to end, on the first topic. For example, one lesson → the learner answers → the tutor responds → the result is saved. Every layer exists but does almost nothing.
+4. **Walking skeleton** ← *next step*, once the owner picks the first topic (see "Waiting on the owner"). The thinnest version of the MVP loop that runs end to end, on the first topic, and deployed to the Oracle server from day one. For example, one lesson → the learner answers → the tutor responds → the result is saved. Every layer exists but does almost nothing.
+   - It starts with signing up for Oracle, with Johannesburg as the home region, and creating the server. Whether Johannesburg has capacity for always-free Arm servers is unconfirmed, so this is done first ([ADR-0013](decisions/0013-host-on-an-always-free-oracle-server.md)).
+   - The [roadmap](architecture.md#roadmap) lists the rest of this step and the stages after it.
 
 ## Parked for later
 
@@ -87,24 +87,6 @@ These are recorded so the constraints are clear. No recommendation has been made
 |---|---|
 | Document processing and answer checking | Loosely constrained. Hosted APIs work from any language, but Python has the strongest libraries (PDF/OCR parsing, SymPy for checking algebra). |
 | AI model for real learners | Needed before real learners use the tutor. Their data can't go to a free tier that trains on its inputs (Q2), so a model with suitable terms is needed, and it may cost money. Switching is a change to the AI gateway's setup (ADR-0010). |
-| Hosting (app and database) | **Being decided now**, the last decision before step 4, because a walking skeleton is ideally deployed from day one. The host runs the C# backend (including background lesson building), serves the Blazor app's static files and stores uploads. The owner's biggest concern is having to move to pay-as-you-go, where a card on file can be charged. The facts checked so far are listed below. |
-
-### Hosting facts
-
-Checked on 2026-09-28.
-
-- **Not on the host:** the database (Neon), email (Resend) and AI (Gemini). Neon has no region in Africa; its nearest are Frankfurt and London.
-- **AWS:** Lambda runs .NET 10, and its free allowance is 1 million requests and 400,000 GB-seconds a month. The Free plan never charges, but it closes 6 months after the account was opened unless it is upgraded.
-- **Azure:**
-  - Container Apps gives 2 million requests, 180,000 vCPU-seconds and 360,000 GiB-seconds free each month per subscription, with no charge while scaled to zero, and free HTTPS certificates for custom domains.
-  - Static Web Apps' free plan has free HTTPS certificates, 250 MB apps, 2 custom domains and a built-in API option, with no uptime guarantee.
-  - The free account must move to pay-as-you-go within 30 days to keep its free services.
-  - Azure for Students gives full-time university students $100 of credit a year with no card, renewable while they study. When the credit runs out, the subscription is disabled unless it moves to pay-as-you-go.
-- **Google Cloud Run:** 2 million requests, 180,000 vCPU-seconds and 360,000 GB-seconds a month. A billing account is required, and free Cloud Storage applies only in three US regions.
-- **Oracle:** an always-free server with 2 cores, 12 GB of memory, 200 GB of storage and 10 TB of outbound data a month, but idle servers (under 20% use over 7 days) can be reclaimed. Oracle's docs don't say what that means. Its emails, seen only second-hand, say the server is stopped a week after a warning, can be restarted if the region has capacity, and that upgrading to Pay As You Go prevents it. Always-free resources must be in the home region chosen at sign-up. Oracle has a Johannesburg region, with one availability domain. The docs acknowledge "out of host capacity" errors for always-free servers; the advice is to try another availability domain or wait. The A1 server has an Arm processor; the two AMD micro servers have 1 GB of memory each. Five volume backups are free. When the 30-day trial ends without an upgrade, Object Storage over 20 GB is deleted.
-- **Render:** free services sleep after 15 idle minutes and take about a minute to wake, lose their files on restart, and block outbound email ports, so Resend over SMTP wouldn't work there. A payment method is optional. Without one, Render suspends free services that use up their bandwidth instead of billing.
-- **Cloudflare:** Workers run JavaScript, TypeScript, Python and Rust, not .NET. Containers need the Workers Paid plan at $5 a month. Pages hosts static sites for free: 500 builds a month, 20,000 files, 25 MiB per file and 100 custom domains.
-- **Koyeb:** no longer has a free plan for running apps, only a small free Postgres database.
 
 ## Working agreements
 

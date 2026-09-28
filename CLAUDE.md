@@ -1,6 +1,6 @@
 # Qonda: notes for AI assistants
 
-Qonda is an AI tutoring platform for South African high-school learners. It is pre-MVP: there is no application code yet. The main stack is chosen: C# and .NET throughout, with a Blazor WebAssembly learner app and PostgreSQL. Hosting and a few smaller choices are still open. The [ADR index](docs/decisions/README.md) lists every decision.
+Qonda is an AI tutoring platform for South African high-school learners. It is pre-MVP: there is no application code yet. The main stack is chosen: C# and .NET throughout, with a Blazor WebAssembly learner app and PostgreSQL, hosted on an always-free Oracle Cloud server. A few smaller choices are still open. The [ADR index](docs/decisions/README.md) lists every decision.
 
 ## At the start of every session
 

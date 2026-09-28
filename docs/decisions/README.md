@@ -30,3 +30,4 @@ By convention, an accepted ADR is not rewritten. If a decision changes, write a 
 |---|---|---|
 | [0001](0001-enforce-teaching-rules-with-code-and-instructions.md) | Enforce the tutor's teaching rules with both code and instructions | Accepted |
 | [0002](0002-use-csharp-and-dotnet-for-the-backend.md) | Use C# and .NET for the backend | Accepted |
+| [0003](0003-build-lessons-once-after-upload.md) | Build lessons once after upload and keep them | Accepted |

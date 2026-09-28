@@ -24,13 +24,14 @@ Last updated: 2026-09-28, during the second session.
 - **AI models during development:** free for now, to see how far that goes. The owner's laptop can't run models locally (see the environment notes), so this means a hosted free tier such as Google's Gemini API. Google uses free-tier content to improve its products, so only book content and invented learner answers may go through it, never real learners' data (Q2). The owner wants costs kept at zero. But once real learners use the tutor, their answers reach the AI, so testing with real learners will need a model whose terms allow that. That may cost money (see "Decisions ahead").
 - **Backend language:** C# and .NET, with other languages mixed in where needed ([ADR-0002](decisions/0002-use-csharp-and-dotnet-for-the-backend.md)).
 - **Teaching rules:** enforced by a mix of code and instructions to the AI, with the uploaded material as the single source of truth ([ADR-0001](decisions/0001-enforce-teaching-rules-with-code-and-instructions.md)).
+- **Lessons:** built once, in the background after an upload, and stored. Adapting to each learner happens in the tutoring ([ADR-0003](decisions/0003-build-lessons-once-after-upload.md)).
 - **Open questions:** Q1, Q4 and Q6 are resolved, Q7 is narrowed, Q8 has progress from ADR-0001, Q11 has progress on the MVP books' licences, and Q12 was split out from Q4. Q13 (a tutor character or mascot) was added; the owner is leaning towards a funny, quirky character.
 
 ## The plan
 
 Each step feeds the next.
 
-3. **Architecture** ← *current step*, following section 17 of the brief: components and how they interact, the MVP loop, risks and a roadmap. The output is [docs/architecture.md](architecture.md), describing the current design, plus an ADR for each technology decision. The first draft of the building blocks is written. One of its three design choices is decided (ADR-0001), and two are open. Points raised for this step:
+3. **Architecture** ← *current step*, following section 17 of the brief: components and how they interact, the MVP loop, risks and a roadmap. The output is [docs/architecture.md](architecture.md), describing the current design, plus an ADR for each technology decision. The first draft of the building blocks is written. Two of its three design choices are decided (ADR-0001 and ADR-0003), and one is open. Points raised for this step:
    - Q13 stays open only if the tutor's persona (name, personality, voice) is kept separate from its teaching rules.
    - Lessons and quiz questions generated from CC BY material must credit the source and say that it was changed (see Q11). Generated content therefore has to keep track of the material it came from.
    - The tutoring hasn't been tested yet, because step 2 is parked. Its teaching rules and the AI provider should therefore be easy to change.
@@ -63,13 +64,11 @@ Each step feeds the next.
 
 Let the owner answer these before offering answers.
 
-1. **Decide the architecture draft's two open choices** ([docs/architecture.md](architecture.md#choices-for-the-owner)):
-   - **One application or separate services.** The options are laid out in the draft, without a recommendation, as the owner asked. The owner now sees options 3, 5 and possibly 6 as the real candidates, with C# and .NET (ADR-0002) and hosting costs kept at zero. The owner expects to finish the MVP before the AWS Free plan ends. Facts gathered on 2026-09-28:
+1. **Decide the architecture draft's last open choice** ([docs/architecture.md](architecture.md#choices-for-the-owner)):
+   - **One application or separate services.** On 2026-09-28 the owner asked how options 3, 5 and 6 combine and what that gives. The options are laid out in the draft, without a recommendation, as the owner asked. The owner now sees options 3, 5 and possibly 6 as the real candidates, with C# and .NET (ADR-0002) and hosting costs kept at zero. The owner expects to finish the MVP before the AWS Free plan ends. Facts gathered on 2026-09-28:
      - AWS Lambda runs .NET 10, and a whole ASP.NET Core app can run as one Lambda function.
      - Lambda's free allowance is 1 million requests and 400,000 GB-seconds a month.
-     - A relational database is the part that is hard to keep free on AWS once the credits are gone.
-   - **When lessons are generated.** The owner confirmed they come straight from the uploaded material. Still to decide: whether they are built once after upload and stored, or built fresh each time a learner opens one. On a free tier neither costs money. Building once uses far fewer AI requests and needs only book content. Building fresh for each learner uses a request every time, and adapting a lesson to the learner would send learner data, which the free-tier rule forbids.
-2. **Before step 4: pick which topic is built first.** Step 2 was going to inform this, but it is parked.
+     - A relational database is the part that is hard to keep free on AWS once the credits are gone.2. **Before step 4: pick which topic is built first.** Step 2 was going to inform this, but it is parked.
 3. **Optional understanding check** from the repository setup:
    - If both `apps/api/.env` and `apps/api/.env.example` are added, which one does git track, and which lines of `.gitignore` decide that?
    - If `.gitattributes` were deleted, where would things break first, and why?

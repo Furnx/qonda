@@ -2,7 +2,7 @@
 
 How Qonda is put together: the main building blocks, what each one is responsible for, and how the MVP loop moves through them. This file describes the current design. The reasoning behind significant decisions is recorded in the [ADRs](decisions/README.md).
 
-**Status:** first draft, 2026-09-28, under the owner's review. One of its three choices has been decided. It is deliberately technology-neutral: no language, framework, database or AI provider is chosen here, because each of those gets its own ADR. Risks and a roadmap will be added later in [step 3](next-steps.md#the-plan).
+**Status:** first draft, 2026-09-28, under the owner's review. Two of its three choices have been decided. It is deliberately technology-neutral: no language, framework, database or AI provider is chosen here, because each of those gets its own ADR. Risks and a roadmap will be added later in [step 3](next-steps.md#the-plan).
 
 ## Design principles
 
@@ -46,7 +46,7 @@ The diagram leaves out two things. Every block keeps its records in the database
 | Backend API and accounts | The only way into the system. It checks who the learner is and passes each request to the right block. It holds the learner's account, grade, subjects and consent status (Q2). The MVP has learners only; roles for teachers and schools come later. | Backend, authentication, user/learner profiles |
 | Curriculum catalogue | Grades, subjects and topics, stored as data rather than code, and aligned with CAPS where that applies (brief section 10). | Educational content |
 | Material intake | Takes in uploaded material and keeps the original. Records where it came from, its licence and who may see it. Extracts the text and images, splits them into sections, and finds the exercises and their answers. | Document ingestion, content processing, retrieval |
-| Lessons and questions | Turns sections into bite-sized lessons (brief section 6) and keeps a bank of questions with the book's answers (brief section 18). Builds quizzes from the bank. Every lesson and question records the passage it came from (Q11). | Educational content, quiz generation |
+| Lessons and questions | Turns sections into bite-sized lessons (brief section 6) and keeps a bank of questions with the book's answers (brief section 18). Builds quizzes from the bank. Lessons and questions are built once, in the background after an upload, and stored ([ADR-0003](decisions/0003-build-lessons-once-after-upload.md)). Every lesson and question records the passage it came from (Q11). | Educational content, quiz generation |
 | Tutor | Runs the conversation while a learner works on a question. Its **teaching rules** decide the next move: a question, a hint, a bigger hint, an explanation or the solution (brief sections 4 and 15, Q8). Its **persona** decides only how that move sounds (Q13). It uses the relevant passage of the material, so it stays consistent with the book. Its rules are enforced partly in code and partly through the AI's instructions ([ADR-0001](decisions/0001-enforce-teaching-rules-with-code-and-instructions.md)). | Tutoring logic, retrieval |
 | Answer checker | Decides whether a learner's answer is right by comparing it with the book's answer (Q7). For a number with a unit, the AI can read the learner's answer and code compares it. For a written explanation, the AI judges it against the book's answer. It is kept separate from the tutor so it can be tested on its own. | Tutoring logic |
 | Progress tracker | Records every attempt, hint and quiz result, and works out what the learner knows and what needs more work (brief section 9). | Progress tracking |
@@ -60,7 +60,7 @@ This follows the loop in brief section 13.
 
 1. **Material is uploaded.** For the MVP, the team uploads a CC BY chapter through the learner app. Material intake keeps the original in file storage, records its source and licence, and links it to a topic in the curriculum catalogue.
 2. **The AI understands the material.** Material intake extracts the text and images, splits them into sections, and finds the exercises and their answers. Where it needs AI, for example to work out which concept a section teaches, it goes through the AI gateway.
-3. **The learner receives a lesson.** Lessons and questions turns the sections into short lessons, each crediting the passage it came from.
+3. **The learner receives a lesson.** Straight after the upload, lessons and questions turns the sections into short lessons, each crediting the passage it came from, and stores them ([ADR-0003](decisions/0003-build-lessons-once-after-upload.md)). The learner is given one of these stored lessons.
 4. **The learner attempts questions.** The learner answers a question in the app.
 5. **The AI tutors the learner.** The tutor goes through these steps:
    1. It asks the answer checker whether the answer is right.
@@ -88,7 +88,7 @@ The data is strongly relational: most records point to others.
 
 ## Choices for the owner
 
-The draft started with three design choices. One is decided and two are still open. Whichever way they go, the building blocks stay the same.
+The draft started with three design choices. Two are decided and one is still open. Whichever way they go, the building blocks stay the same.
 
 ### 1. One application, or separate services? (open)
 
@@ -134,13 +134,9 @@ A sixth route sits beside these: a backend-as-a-service platform, such as Fireba
 
 Whichever option is chosen, slow AI work such as processing a chapter takes minutes. It therefore runs in the background rather than while the learner waits.
 
-### 2. When are lessons and questions generated? (open)
+### 2. When are lessons and questions generated? (decided)
 
-The owner has confirmed that lessons are generated straight from the uploaded material. What is still open is when that happens:
-
-- **Once, after the material is uploaded, then stored.** They can be reviewed before learners see them. The AI cost is paid once, and every learner sees the same lesson.
-- **Live, during each learner's session.** They can adapt to the learner. But the AI cost is paid every session, they can't be reviewed first, and two learners may see different lessons.
-- **A mix.** Lessons are stored after upload, and the live tutoring adapts around them.
+Once, straight from the uploaded material, after it is uploaded, and then stored. Adapting to each learner happens in the tutoring rather than in the lesson text. The options and reasons are in [ADR-0003](decisions/0003-build-lessons-once-after-upload.md).
 
 ### 3. How are the teaching rules enforced? (decided)
 

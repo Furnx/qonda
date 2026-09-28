@@ -78,7 +78,7 @@ Split out from Q4. How much mobile data may a typical session use, including upl
 
 **Why it matters:** mobile data is expensive for many South African learners. These limits shape how uploads, lessons and voice features reach the phone.
 
-**Progress:** the owner's judgement, from knowing South African high-school learners (2026-09-28): a one-off download of 1–3 MB, such as a Blazor WebAssembly app's first load, is negligible for them. The data used by every lesson and tutor reply still matters.
+**Progress:** the owner's judgement, from knowing South African high-school learners (2026-09-28): a one-off download of 1–3 MB, such as a Blazor WebAssembly app's first load, is negligible for them. The data used by every lesson and tutor reply still matters. Learners use all kinds of phones, from entry-level to high-end. The owner judges that a few seconds of start-up time on a slower phone is acceptable. Still open: a measured target, sometimes called a performance budget, such as how many seconds until a learner can interact on a budget phone.
 
 ### Q13. Should the tutor have a character, such as a mascot with a voice and a personality?
 

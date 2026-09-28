@@ -10,7 +10,7 @@ Many learners already use AI chatbots to complete homework, which can skip the l
 
 ## Status
 
-Pre-MVP, in the requirements and architecture phase. There is no application code yet. The backend language is chosen, C# and .NET ([ADR-0002](docs/decisions/0002-use-csharp-and-dotnet-for-the-backend.md)); the rest of the stack is not.
+Pre-MVP, in the requirements and architecture phase. There is no application code yet. The main stack is chosen: C# and .NET throughout, with a Blazor WebAssembly learner app and PostgreSQL. Hosting and a few smaller choices are still open. See the [ADR index](docs/decisions/README.md).
 
 ## What's here
 

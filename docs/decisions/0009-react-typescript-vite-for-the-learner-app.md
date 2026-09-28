@@ -1,6 +1,6 @@
 # ADR-0009: Build the learner app with React and TypeScript, using Vite
 
-- **Status:** Accepted
+- **Status:** Superseded by [ADR-0011](0011-blazor-webassembly-for-the-learner-app.md)
 - **Date:** 2026-09-28
 - **Deciders:** the owner, with the assistant's recommendation on request
 - **Related:** Q12; [ADR-0002](0002-use-csharp-and-dotnet-for-the-backend.md) (C# and .NET), [ADR-0008](0008-pwa-for-the-proof-of-concept.md) (PWA now, phone app later)

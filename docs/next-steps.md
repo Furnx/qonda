@@ -8,7 +8,7 @@ Last updated: 2026-09-28, during the second session.
 
 - The repository foundation is in place: [README](../README.md), [product brief](product-brief.md), [open questions](open-questions.md), and the [ADR guide and template](decisions/README.md).
 - The GitHub remote is the private repository `Furnx/qonda`, connected as `origin` over SSH.
-- The backend language is chosen: C# and .NET ([ADR-0002](decisions/0002-use-csharp-and-dotnet-for-the-backend.md)). The rest of the stack is not chosen, and there is no application code yet.
+- The main stack is chosen: C# and .NET throughout, with a Blazor WebAssembly learner app, PostgreSQL, .NET's own sign-in, and Gemini behind the AI gateway (see "Decisions so far"). Hosting and the email service are still open. There is no application code yet.
 - Run `git status` and `git log` to see what has been committed and pushed.
 
 ## Decisions so far
@@ -30,7 +30,7 @@ Last updated: 2026-09-28, during the second session.
 - **Repository:** all code lives in this repository for now, and may be split later if a reason appears ([ADR-0005](decisions/0005-keep-all-code-in-one-repository.md)).
 - **Database:** PostgreSQL. The host is chosen when the proof of concept is deployed, and it won't be Supabase ([ADR-0006](decisions/0006-use-postgresql.md)).
 - **Sign-in:** .NET's own (ASP.NET Core Identity), with accounts stored in PostgreSQL. Emails wait until an email service is chosen ([ADR-0007](decisions/0007-use-aspnet-core-identity.md)).
-- **Learner app:** a web app that can be installed (a PWA) for the proof of concept, with a phone app planned later ([ADR-0008](decisions/0008-pwa-for-the-proof-of-concept.md)). Built with React and TypeScript, using Vite ([ADR-0009](decisions/0009-react-typescript-vite-for-the-learner-app.md)).
+- **Learner app:** a web app that can be installed (a PWA) for the proof of concept, with a phone app planned later ([ADR-0008](decisions/0008-pwa-for-the-proof-of-concept.md)). Built with Blazor WebAssembly, so C# runs across the whole stack. This replaces the earlier React choice ([ADR-0011](decisions/0011-blazor-webassembly-for-the-learner-app.md), superseding [ADR-0009](decisions/0009-react-typescript-vite-for-the-learner-app.md)). Skeleton loaders soften start-up on slower phones.
 - **LLM access:** the rest of the backend uses a few Qonda-specific AI operations, which the AI gateway builds on Microsoft.Extensions.AI (`IChatClient`). Gemini sits behind it for now ([ADR-0010](decisions/0010-ai-gateway-on-microsoft-extensions-ai.md)).
 - **Open questions:** Q1, Q4 and Q6 are resolved, Q7 is narrowed, Q8 has progress from ADR-0001, Q11 has progress on the MVP books' licences, and Q12 was split out from Q4. Q13 (a tutor character or mascot) was added; the owner is leaning towards a funny, quirky character.
 

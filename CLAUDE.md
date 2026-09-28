@@ -1,6 +1,6 @@
 # Qonda: notes for AI assistants
 
-Qonda is an AI tutoring platform for South African high-school learners. It is pre-MVP: there is no application code yet, and no technology stack has been chosen.
+Qonda is an AI tutoring platform for South African high-school learners. It is pre-MVP: there is no application code yet. The backend language is C# and .NET ([ADR-0002](docs/decisions/0002-use-csharp-and-dotnet-for-the-backend.md)); the rest of the stack is not chosen yet.
 
 ## At the start of every session
 

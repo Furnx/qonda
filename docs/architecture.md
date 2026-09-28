@@ -2,7 +2,7 @@
 
 How Qonda is put together: the main building blocks, what each one is responsible for, and how the MVP loop moves through them. This file describes the current design. The reasoning behind significant decisions is recorded in the [ADRs](decisions/README.md).
 
-**Status:** first draft, 2026-09-28, under the owner's review. Two of its three choices have been decided. It is deliberately technology-neutral: no language, framework, database or AI provider is chosen here, because each of those gets its own ADR. Risks and a roadmap will be added later in [step 3](next-steps.md#the-plan).
+**Status:** first draft, 2026-09-28. All three of its design choices have been decided. It is deliberately technology-neutral: no language, framework, database or AI provider is chosen here, because each of those gets its own ADR. Risks and a roadmap will be added later in [step 3](next-steps.md#the-plan).
 
 ## Design principles
 
@@ -86,53 +86,15 @@ The data is strongly relational: most records point to others.
 | Conversation | The messages of one tutoring session. This is temporary context; how long it is kept is part of Q2. |
 | Progress | How well a learner knows each topic, built up from attempts and quiz results. This is lasting. |
 
-## Choices for the owner
+## Design choices
 
-The draft started with three design choices. Two are decided and one is still open. Whichever way they go, the building blocks stay the same.
+The draft started with three design choices, and all three are now decided. The options considered and the reasons for each choice are in the ADRs.
 
-### 1. One application, or separate services? (open)
+### 1. One application, or separate services? (decided)
 
-There are more than two options. They sit on a spectrum, from everything in one program to everything apart.
+One C# application, divided into modules that match the building blocks, with enforced boundaries between them. A part is split out into its own service only when there is a concrete reason, such as needing a library that only another language has ([ADR-0004](decisions/0004-one-modular-backend-split-only-when-needed.md)).
 
-| Option | What it is | Strengths | Costs |
-|---|---|---|---|
-| 1. Plain single application | One program, with the code for all the blocks mixed together. | Quickest to start. One thing to run. | The blocks tangle over time, so the program gets hard to change or split up. |
-| 2. Modular single application | One program, divided into modules with enforced boundaries. | One thing to build, run and deploy. Calls between modules are fast and can't fail on the network. One database. Modules can be split out into services later. | The boundaries rely on discipline and tooling. One backend language (see the notes below). A crash can take down the whole application, and everything scales together. |
-| 3. Main application plus a few services | Option 2, with one or two parts split out for a specific reason, such as a Python service for checking maths. | The split-out parts can use the best language for their job. Most of the system stays simple. | Two or three things to deploy and monitor. Calls to the split-out parts go over the network and can fail. |
-| 4. A service per block (microservices) | Each block is its own program, and they talk over the network. | Each part can be written, deployed and scaled on its own. A crash in one needn't take down the others. Suits many teams working in parallel. | About nine things to deploy, monitor and host. Network calls can fail. Data is usually split across services, so questions that span blocks get harder. Heavy to run on the owner's laptop. |
-| 5. Serverless functions | Small functions that a cloud platform runs when a request or event arrives. | No servers to manage. Scales automatically, and can cost almost nothing when traffic is low. | Tied to one cloud provider's platform. Harder to run and debug locally. Slow "cold starts" after quiet periods. |
-
-Notes from the owner's questions:
-
-- **These options mix three separate choices:**
-  - *Structure* is how many programs the backend is.
-  - *Hosting* is where it runs: on a server you manage, on a platform that runs it for you ("serverless"), or on a ready-made backend.
-  - *Repository* is where the code lives.
-
-  Options 5 and 6 are partly hosting choices, so they can be combined with the others. For example, option 2 or 3 can run on a platform that runs whole applications with no servers to manage, such as Google Cloud Run or Azure Container Apps.
-- **Every option can live in one repository**, with a folder per program. Whether to use one repository or several is a separate decision (see "Decisions ahead" in [next-steps](next-steps.md)).
-- **Option 2's "one language"** means one backend language, or languages that share a runtime, such as Java with Kotlin, or C# with F#. The browser app is TypeScript or JavaScript whatever the backend uses.
-- **Option 3 can start as option 2.** Parts are split out when there is a reason, such as needing a Python library. Each split adds its own setup, interface, deployment and logs.
-- **Option 5 is not limited to JavaScript.**
-  - AWS Lambda, Azure Functions and Google Cloud's functions all run Java, C#, Python and JavaScript. Some popular platforms, such as Cloudflare Workers, are JavaScript-first.
-  - Functions have time limits, so long jobs may need splitting into steps.
-  - Java and C# functions start more slowly after quiet periods than JavaScript or Python ones.
-  - Free allowances usually cover a small project's functions, but not necessarily its database and storage.
-- **Option 6's own functions are limited in language.** Supabase's run TypeScript, and Firebase's run JavaScript, TypeScript or Python. Services written separately, in any language, can still use the platform's database and sign-in. Supabase's database is relational (PostgreSQL). Firebase's main databases store documents rather than tables.
-
-What each one teaches:
-
-- **Option 1:** the basics of building an application, but little about structure.
-- **Option 2:** designing the parts of a system and the boundaries between them, inside one program.
-- **Option 3:** the same, plus some distributed-systems skills.
-- **Option 4:** distributed systems: networking, messaging, containers and monitoring.
-- **Option 5:** a cloud platform's services, and event-driven design.
-
-Job adverts often mention microservices, containers and cloud platforms. Designing clean boundaries matters in every option.
-
-A sixth route sits beside these: a backend-as-a-service platform, such as Firebase or Supabase. The platform provides sign-in, a database, storage and functions, and only the Qonda-specific parts are written. It is the fastest start, but it ties the project to the platform and means writing less of the backend yourself.
-
-Whichever option is chosen, slow AI work such as processing a chapter takes minutes. It therefore runs in the background rather than while the learner waits.
+Where the application runs, and which ready-made pieces it uses, are separate decisions. The owner is considering AWS Lambda for hosting, and Supabase for the database and sign-in.
 
 ### 2. When are lessons and questions generated? (decided)
 

@@ -25,13 +25,14 @@ Last updated: 2026-09-28, during the second session.
 - **Backend language:** C# and .NET, with other languages mixed in where needed ([ADR-0002](decisions/0002-use-csharp-and-dotnet-for-the-backend.md)).
 - **Teaching rules:** enforced by a mix of code and instructions to the AI, with the uploaded material as the single source of truth ([ADR-0001](decisions/0001-enforce-teaching-rules-with-code-and-instructions.md)).
 - **Lessons:** built once, in the background after an upload, and stored. Adapting to each learner happens in the tutoring ([ADR-0003](decisions/0003-build-lessons-once-after-upload.md)).
+- **Backend structure:** one C# application with modules that match the building blocks. A part is split out into its own service only when there is a concrete reason ([ADR-0004](decisions/0004-one-modular-backend-split-only-when-needed.md)).
 - **Open questions:** Q1, Q4 and Q6 are resolved, Q7 is narrowed, Q8 has progress from ADR-0001, Q11 has progress on the MVP books' licences, and Q12 was split out from Q4. Q13 (a tutor character or mascot) was added; the owner is leaning towards a funny, quirky character.
 
 ## The plan
 
 Each step feeds the next.
 
-3. **Architecture** ← *current step*, following section 17 of the brief: components and how they interact, the MVP loop, risks and a roadmap. The output is [docs/architecture.md](architecture.md), describing the current design, plus an ADR for each technology decision. The first draft of the building blocks is written. Two of its three design choices are decided (ADR-0001 and ADR-0003), and one is open. Points raised for this step:
+3. **Architecture** ← *current step*, following section 17 of the brief: components and how they interact, the MVP loop, risks and a roadmap. The output is [docs/architecture.md](architecture.md), describing the current design, plus an ADR for each technology decision. The first draft of the building blocks is written, and all three of its design choices are decided (ADR-0001, ADR-0003 and ADR-0004). Still to do in this step: the technology decisions under "Decisions ahead", then risks and a roadmap. Points raised for this step:
    - Q13 stays open only if the tutor's persona (name, personality, voice) is kept separate from its teaching rules.
    - Lessons and quiz questions generated from CC BY material must credit the source and say that it was changed (see Q11). Generated content therefore has to keep track of the material it came from.
    - The tutoring hasn't been tested yet, because step 2 is parked. Its teaching rules and the AI provider should therefore be easy to change.
@@ -64,12 +65,8 @@ Each step feeds the next.
 
 Let the owner answer these before offering answers.
 
-1. **Decide the architecture draft's last open choice** ([docs/architecture.md](architecture.md#choices-for-the-owner)):
-   - **One application or separate services.** On 2026-09-28 the owner asked how options 3, 5 and 6 combine and what that gives. The options are laid out in the draft, without a recommendation, as the owner asked. The owner now sees options 3, 5 and possibly 6 as the real candidates, with C# and .NET (ADR-0002) and hosting costs kept at zero. The owner expects to finish the MVP before the AWS Free plan ends. Facts gathered on 2026-09-28:
-     - AWS Lambda runs .NET 10, and a whole ASP.NET Core app can run as one Lambda function.
-     - Lambda's free allowance is 1 million requests and 400,000 GB-seconds a month.
-     - A relational database is the part that is hard to keep free on AWS once the credits are gone.2. **Before step 4: pick which topic is built first.** Step 2 was going to inform this, but it is parked.
-3. **Optional understanding check** from the repository setup:
+1. **Before step 4: pick which topic is built first.** Step 2 was going to inform this, but it is parked.
+2. **Optional understanding check** from the repository setup:
    - If both `apps/api/.env` and `apps/api/.env.example` are added, which one does git track, and which lines of `.gitignore` decide that?
    - If `.gitattributes` were deleted, where would things break first, and why?
    - If an accepted ADR's decision is later reversed, what happens in `docs/decisions/`, and what must not be done to the old ADR?
@@ -82,7 +79,9 @@ These are recorded so the constraints are clear. No recommendation has been made
 |---|---|
 | Web UI | Browsers require TypeScript/JavaScript; the framework is open. Mobile-first narrows it to a responsive web app, an installable web app (PWA) or a native app. |
 | Document processing and answer checking | Loosely constrained. Hosted APIs work from any language, but Python has the strongest libraries (PDF/OCR parsing, SymPy for checking algebra). |
-| Database | Open, but the data is strongly relational (grade → subject → topic → attempt). Costs should stay at zero: a relational database is hard to keep free on AWS once the credits are gone. |
+| Database | Open, but the data is strongly relational (grade → subject → topic → attempt). Costs should stay at zero: a relational database is hard to keep free on AWS once the credits are gone. The owner is considering Supabase's free tier, which is PostgreSQL. |
+| Sign-in | Build it, or use a ready-made service. Handling passwords is security-sensitive. The owner is considering Supabase's sign-in, alongside its database. |
+| Hosting | Needed only once real learners use Qonda; development runs on the laptop. Costs should stay at zero. The owner is considering AWS Lambda. Lambda runs .NET 10, a whole ASP.NET Core app can run as one function, and the free allowance is 1 million requests and 400,000 GB-seconds a month. The AWS Free plan closes 6 months after the account was opened unless it is upgraded. |
 | LLM access | A thin interface of our own over provider SDKs, or a library. This is where the brief's "swappable provider" requirement lives. Before real learners use the tutor, it needs a model whose terms allow learners' data, which a free tier that trains on its inputs does not (Q2). |
 | Repository shape | One repository for all components (monorepo), or one per component. |
 

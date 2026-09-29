@@ -112,7 +112,7 @@ A summary of what was chosen. The reasons, and the options that lost, are in the
 | Part | Choice | ADR |
 |---|---|---|
 | Backend | C# on .NET 10, as one application with modules that match the building blocks | [0002](decisions/0002-use-csharp-and-dotnet-for-the-backend.md), [0004](decisions/0004-one-modular-backend-split-only-when-needed.md) |
-| Learner app | Blazor WebAssembly, built as an installable web app (PWA). A phone app comes later | [0008](decisions/0008-pwa-for-the-proof-of-concept.md), [0011](decisions/0011-blazor-webassembly-for-the-learner-app.md) |
+| Learner app | Blazor WebAssembly, served by the backend as a Blazor Web App, with prerendering off for now. Built as an installable web app (PWA). A phone app comes later | [0008](decisions/0008-pwa-for-the-proof-of-concept.md), [0011](decisions/0011-blazor-webassembly-for-the-learner-app.md), [0014](decisions/0014-serve-the-learner-app-as-a-blazor-web-app.md) |
 | Database | PostgreSQL, through Entity Framework Core, on the same server as the backend | [0006](decisions/0006-use-postgresql.md), [0013](decisions/0013-host-on-an-always-free-oracle-server.md) |
 | Sign-in | ASP.NET Core Identity, with accounts in PostgreSQL | [0007](decisions/0007-use-aspnet-core-identity.md) |
 | AI gateway | Qonda's own AI operations, built on Microsoft.Extensions.AI. Gemini's free tier during development | [0010](decisions/0010-ai-gateway-on-microsoft-extensions-ai.md) |

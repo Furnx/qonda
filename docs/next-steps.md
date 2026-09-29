@@ -9,7 +9,8 @@ Last updated: 2026-09-29, during the second session.
 - The repository foundation is in place: [README](../README.md), [product brief](product-brief.md), [open questions](open-questions.md), and the [ADR guide and template](decisions/README.md).
 - The GitHub remote is the private repository `Furnx/qonda`, connected as `origin` over SSH.
 - Step 3, the architecture, is finished: see [architecture.md](architecture.md) and the [ADRs](decisions/README.md).
-- The main stack and hosting are chosen: C# and .NET throughout, with a Blazor WebAssembly learner app, PostgreSQL, .NET's own sign-in, Gemini behind the AI gateway, Resend for email, and an always-free Oracle Cloud server (see "Decisions so far"). There is no application code yet.
+- The main stack and hosting are chosen: C# and .NET throughout, with a Blazor WebAssembly learner app, PostgreSQL, .NET's own sign-in, Gemini behind the AI gateway, Resend for email, and an always-free Oracle Cloud server (see "Decisions so far").
+- Step 4, the walking skeleton, has started. The first code exists: a server, the learner app and shared types, with one test and a CI build (see "The plan").
 - Run `git status` and `git log` to see what has been committed and pushed.
 
 ## Decisions so far
@@ -34,6 +35,7 @@ Last updated: 2026-09-29, during the second session.
 - **Learner app:** a web app that can be installed (a PWA) for the proof of concept, with a phone app planned later ([ADR-0008](decisions/0008-pwa-for-the-proof-of-concept.md)). Built with Blazor WebAssembly, so C# runs across the whole stack. This replaces the earlier React choice ([ADR-0011](decisions/0011-blazor-webassembly-for-the-learner-app.md), superseding [ADR-0009](decisions/0009-react-typescript-vite-for-the-learner-app.md)). Skeleton loaders soften start-up on slower phones.
 - **LLM access:** the rest of the backend uses a few Qonda-specific AI operations, which the AI gateway builds on Microsoft.Extensions.AI (`IChatClient`). Gemini sits behind it for now ([ADR-0010](decisions/0010-ai-gateway-on-microsoft-extensions-ai.md)).
 - **Email:** Resend, sent through SMTP (MailKit) from a domain the owner buys; delivery reports (webhooks) are added later ([ADR-0012](decisions/0012-send-email-through-resend-over-smtp.md)).
+- **Serving the learner app:** one ASP.NET Core app serves the learner app and hosts the API (a Blazor Web App), with the whole app running in the browser and prerendering off for now ([ADR-0014](decisions/0014-serve-the-learner-app-as-a-blazor-web-app.md)).
 - **Hosting:** an always-free Oracle Cloud server with Johannesburg as the home region, running the backend and PostgreSQL in Docker. It stays on Always Free, not Pay As You Go. The owner runs the server and accepts the risks of idle reclamation and limited capacity. The ADR lists the hosts to move to if needed ([ADR-0013](decisions/0013-host-on-an-always-free-oracle-server.md)).
 - **Open questions:** Q1, Q4 and Q6 are resolved, Q7 is narrowed, Q8 has progress from ADR-0001, Q11 has progress on the MVP books' licences, and Q12 was split out from Q4. Q13 (a tutor character or mascot) was added; the owner is leaning towards a funny, quirky character.
 
@@ -42,6 +44,17 @@ Last updated: 2026-09-29, during the second session.
 Each step feeds the next.
 
 4. **Walking skeleton** ← *current step*. The thinnest version of the MVP loop that runs end to end, on the heart, and deployed to the Oracle server from day one. For example, one lesson → the learner answers → the tutor responds → the result is saved. Every layer exists but does almost nothing.
+   - **Agreed with the owner on 2026-09-29:**
+     - sign-in comes just before deploying, with a fixed test learner on the laptop until then (ADR-0007);
+     - the tutor's reply is plain at first, with streaming later;
+     - the answer check is the simplest code comparison against the book's answer;
+     - only the modules the path touches are built.
+   - **Chunks.** Each ends with something working, and each gets its own plan, approved by the owner, before it is built:
+     - **A. Tools and foundations:** built on 2026-09-29. The .NET 10 SDK (10.0.401) and VS Code's C# Dev Kit are installed. The projects are in place: `src/Qonda.Server`, `src/Qonda.Client`, `src/Qonda.Contracts` and `tests/Qonda.Server.Tests`. `GET /api/status` is shown on the learner app's home page, and there is a start-up placeholder and a CI workflow. The build has no warnings, and the test passes locally, including CI's exact commands. **Still to confirm:** the owner opens the app in a browser, and the first CI run on GitHub goes green after pushing.
+     - **B. A lesson from the database:** PostgreSQL in Docker, and the hand-written heart lesson and question stored and shown. This is the first module project (ADR-0004).
+     - **C. Answer, check, tutor, save:** the answer checker, the AI gateway with Gemini, the tutor, and the attempt saved for the test learner.
+     - **D. Sign-in** with ASP.NET Core Identity.
+     - **E. Deploy** to the Oracle server over HTTPS at the domain.
    - **The Oracle server:**
      - **Account:** the owner signed up on 2026-09-28, with Johannesburg as the home region.
      - **Attempts so far:** creating the server (`qonda-server`, VM.Standard.A1.Flex, 1 OCPU, 6 GB, Ubuntu 24.04) failed with "Out of capacity" on 2026-09-28 and 2026-09-29. Johannesburg has one availability domain, so there is nowhere else in the region to try.
@@ -102,7 +115,7 @@ These are recorded so the constraints are clear. No recommendation has been made
 
 These notes are for the owner's development machine.
 
-- **Installed:** git 2.34, GitHub CLI, Node 22, Python 3.13 (`python`), Java 25 (Temurin), Maven 3.9 and Docker. .NET, Gradle and Ollama are not installed.
+- **Installed:** git 2.34, GitHub CLI, Node 22, Python 3.13 (`python`), Java 25 (Temurin), Maven 3.9, Docker, and the .NET 10 SDK (10.0.401, installed with winget on 2026-09-29), with VS Code's C# Dev Kit. Gradle and Ollama are not installed.
 - **AWS:** the owner has an account on AWS's Free plan: up to $200 in credits. The account closes 6 months after it was opened, or when the credits run out, unless it is upgraded to a paid plan. The Free plan never charges.
 - **Oracle tools:** Oracle's command-line tool (3.94.1) and Python SDK are in a Python environment at `C:\Users\nkosi\.venvs\qonda-oci`, outside OneDrive. The API key and config are in `C:\Users\nkosi\.oci\`, and the server's SSH key pair is `C:\Users\nkosi\.ssh\qonda-oracle.key` and `.key.pub`. All of these stay outside the repository.
 - **Hardware:** 7.7 GB of RAM, a 2-core Intel Core i3 and integrated graphics. That is too little to run useful AI models locally, and heavy editors such as IntelliJ IDEA or the full Visual Studio will feel slow.

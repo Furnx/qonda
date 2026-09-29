@@ -10,12 +10,29 @@ Many learners already use AI chatbots to complete homework, which can skip the l
 
 ## Status
 
-Pre-MVP, in the requirements and architecture phase. There is no application code yet. The main stack is chosen: C# and .NET throughout, with a Blazor WebAssembly learner app and PostgreSQL, hosted on an always-free Oracle Cloud server. A few smaller choices are still open. See the [ADR index](docs/decisions/README.md).
+Pre-MVP. The design is done, and the walking skeleton is being built: the thinnest end-to-end version of the learning loop. The stack is C# and .NET throughout, with a Blazor WebAssembly learner app and PostgreSQL, hosted on an always-free Oracle Cloud server. See the [ADR index](docs/decisions/README.md).
+
+## Running it locally
+
+You need the .NET 10 SDK. [global.json](global.json) pins the version. From the repository root:
+
+```
+dotnet build
+dotnet test --solution Qonda.slnx
+dotnet run --project src/Qonda.Server --launch-profile https
+```
+
+Then open https://localhost:7071. The learner app runs in the browser, and its home page shows a message from the backend.
 
 ## What's here
 
 | Path | Contents |
 |---|---|
+| [src/Qonda.Server/](src/Qonda.Server) | The ASP.NET Core host: serves the learner app, hosts the API, and wires up the backend's modules ([ADR-0014](docs/decisions/0014-serve-the-learner-app-as-a-blazor-web-app.md)). |
+| [src/Qonda.Client/](src/Qonda.Client) | The learner app, in Blazor WebAssembly. It runs in the learner's browser. |
+| [src/Qonda.Contracts/](src/Qonda.Contracts) | Types shared by the server and the learner app, such as API requests and responses. |
+| [tests/](tests) | Automated tests (xUnit). |
+| [deploy/](deploy) | Everything specific to where Qonda runs, such as the Oracle server tools. |
 | [docs/product-brief.md](docs/product-brief.md) | The product brief: vision, requirements and learning philosophy. The source of truth for what is being built. |
 | [docs/open-questions.md](docs/open-questions.md) | Ambiguities and missing requirements that still need answers. |
 | [docs/architecture.md](docs/architecture.md) | The current design: the building blocks, how they interact and how the MVP loop moves through them. A first draft, under review. |

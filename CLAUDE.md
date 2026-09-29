@@ -26,6 +26,7 @@ If the person says they are wrapping up, check that the file reflects everything
 ## Project conventions
 
 - Do not commit or push. The person you're working with does that themselves.
+- Work reaches `main` only through pull requests. Before changing files, check the current branch. If it's `main`, ask for a branch to be created first. Documentation updates can ride along on the branch of the work they describe.
 - [docs/product-brief.md](docs/product-brief.md) is the source of truth for requirements. Sections 1–17 are the owner's original text; add new sections rather than rewriting them.
 - Open questions live in [docs/open-questions.md](docs/open-questions.md), and their IDs are permanent.
 - Significant decisions, including every technology choice, are recorded as ADRs in [docs/decisions/](docs/decisions/README.md) before any code depends on them.

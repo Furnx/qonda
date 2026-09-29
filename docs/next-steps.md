@@ -37,6 +37,10 @@ Last updated: 2026-09-29, during the second session.
 - **Email:** Resend, sent through SMTP (MailKit) from a domain the owner buys; delivery reports (webhooks) are added later ([ADR-0012](decisions/0012-send-email-through-resend-over-smtp.md)).
 - **Serving the learner app:** one ASP.NET Core app serves the learner app and hosts the API (a Blazor Web App), with the whole app running in the browser and prerendering off for now ([ADR-0014](decisions/0014-serve-the-learner-app-as-a-blazor-web-app.md)).
 - **Hosting:** an always-free Oracle Cloud server with Johannesburg as the home region, running the backend and PostgreSQL in Docker. It stays on Always Free, not Pay As You Go. The owner runs the server and accepts the risks of idle reclamation and limited capacity. The ADR lists the hosts to move to if needed ([ADR-0013](decisions/0013-host-on-an-always-free-oracle-server.md)).
+- **How work is done** (decided on 2026-09-29, following the assistant's recommendation):
+  - Every piece of work happens on a branch and reaches `main` through a pull request. CI runs on the pull request, and the assistant reviews it before the owner merges. GitHub's free plan can't enforce this on a private repository, so it's a habit rather than a lock.
+  - A professional baseline comes before chunk B: an `.editorconfig` with the standard .NET conventions, the .NET analyzers, `dotnet format` checked in CI, and package versions in one `Directory.Packages.props`. Its detailed plan needs the owner's approval first.
+  - The order: pull request 1 is chunk A (the current uncommitted work), pull request 2 is the baseline, and pull request 3 is the owner's first hands-on feature.
 - **Open questions:** Q1, Q4 and Q6 are resolved, Q7 is narrowed, Q8 has progress from ADR-0001, Q11 has progress on the MVP books' licences, and Q12 was split out from Q4. Q13 (a tutor character or mascot) was added; the owner is leaning towards a funny, quirky character.
 
 ## The plan
@@ -94,16 +98,7 @@ Let the owner answer these before offering answers.
    - If both `apps/api/.env` and `apps/api/.env.example` are added, which one does git track, and which lines of `.gitignore` decide that?
    - If `.gitattributes` were deleted, where would things break first, and why?
    - If an accepted ADR's decision is later reversed, what happens in `docs/decisions/`, and what must not be done to the old ADR?
-2. **Two workflow proposals from 2026-09-29, before chunk B.** These are the assistant's recommendations, and the owner hasn't decided yet:
-   - **A. A branch and pull request for each piece of work.** CI runs on the pull request, and the assistant reviews it before the owner merges. This would start with the owner's first hands-on feature.
-   - **B. A professional baseline:**
-     - an `.editorconfig` with the standard .NET conventions;
-     - the .NET analyzers switched on;
-     - `dotnet format` checked in CI;
-     - package versions in one `Directory.Packages.props` (Central Package Management).
-
-     A detailed plan comes before any change.
-3. **A review of the design process, whenever the owner wants it.** This was the owner's first extensive system design, so they want to go back over every decision, be quizzed, and ask follow-up questions. Each ADR records its options and reasons; [architecture.md](architecture.md) holds the building blocks, risks and roadmap.
+2. **A review of the design process, whenever the owner wants it.** This was the owner's first extensive system design, so they want to go back over every decision, be quizzed, and ask follow-up questions. Each ADR records its options and reasons; [architecture.md](architecture.md) holds the building blocks, risks and roadmap.
 
 ## Decisions ahead (not yet made)
 

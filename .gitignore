@@ -15,4 +15,9 @@ Thumbs.db
 desktop.ini
 .DS_Store
 
-# Language- and tool-specific rules are added when the stack is chosen.
+# .NET build output and editor files
+bin/
+obj/
+*.user
+.vs/
+TestResults/

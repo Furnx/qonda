@@ -10,6 +10,9 @@
 *.key
 .oci/
 
+# Personal notes that stay on this machine
+LEARNING.md
+
 # Operating system files
 Thumbs.db
 desktop.ini

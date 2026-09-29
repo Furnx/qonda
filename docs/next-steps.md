@@ -2,7 +2,7 @@
 
 Where the project stands and what comes next. Start here when picking the work back up, whether you are the owner, a collaborator or an AI assistant. Keep this file current as work happens; [CLAUDE.md](../CLAUDE.md) tells AI assistants when to update it.
 
-Last updated: 2026-09-28, during the second session.
+Last updated: 2026-09-29, during the second session.
 
 ## Where things stand
 
@@ -44,8 +44,8 @@ Each step feeds the next.
 4. **Walking skeleton** ← *current step*. The thinnest version of the MVP loop that runs end to end, on the heart, and deployed to the Oracle server from day one. For example, one lesson → the learner answers → the tutor responds → the result is saved. Every layer exists but does almost nothing.
    - **The Oracle server:**
      - **Account:** the owner signed up on 2026-09-28, with Johannesburg as the home region.
-     - **First attempt:** creating the server (`qonda-server`, VM.Standard.A1.Flex, 1 OCPU, 6 GB, Ubuntu 24.04) failed with "Out of capacity". Johannesburg has one availability domain, so the owner retries at different times of day.
-     - **Next attempt:** if the network (`qonda-vcn`, `qonda-public-subnet`) was already created, reuse it; the public IPv4 option should then work.
+     - **Attempts so far:** creating the server (`qonda-server`, VM.Standard.A1.Flex, 1 OCPU, 6 GB, Ubuntu 24.04) failed with "Out of capacity" on 2026-09-28 and 2026-09-29. Johannesburg has one availability domain, so there is nowhere else in the region to try.
+     - **Next:** automated retries with Oracle's command-line tool, set up at the start of step 4 if the owner agrees (the assistant's suggestion). A failed attempt doesn't leave the network behind. The public IPv4 option stays locked when the network is created with the server, so the public IP is assigned after creation, on the VNIC `qonda-vnic`. The SSH key pair saved on 2026-09-28 is reused.
      - **Not blocking:** the skeleton is built and run locally first, and the server is needed only when deploying. If there is still no capacity by then, use the fallbacks in [ADR-0013](decisions/0013-host-on-an-always-free-oracle-server.md): the AMD micro servers, automated retries, Pay As You Go (the owner's call), or another host.
    - Also needed during this step: a free Gemini API key for the tutor's reply, and the domain, bought before deploying. The PWA and sign-in cookies need HTTPS, which is set up for the domain.
    - The [roadmap](architecture.md#roadmap) lists the rest of this step and the stages after it.

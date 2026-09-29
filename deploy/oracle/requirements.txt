@@ -1,0 +1,2 @@
+# Oracle's command-line tool. It includes the Python SDK (the oci package) that create_server.py uses.
+oci-cli==3.94.1

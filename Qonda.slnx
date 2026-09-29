@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Qonda.Client/Qonda.Client.csproj" />
+    <Project Path="src/Qonda.Contracts/Qonda.Contracts.csproj" />
+    <Project Path="src/Qonda.Server/Qonda.Server.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Qonda.Server.Tests/Qonda.Server.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -94,7 +94,16 @@ Let the owner answer these before offering answers.
    - If both `apps/api/.env` and `apps/api/.env.example` are added, which one does git track, and which lines of `.gitignore` decide that?
    - If `.gitattributes` were deleted, where would things break first, and why?
    - If an accepted ADR's decision is later reversed, what happens in `docs/decisions/`, and what must not be done to the old ADR?
-2. **A review of the design process, whenever the owner wants it.** This was the owner's first extensive system design, so they want to go back over every decision, be quizzed, and ask follow-up questions. Each ADR records its options and reasons; [architecture.md](architecture.md) holds the building blocks, risks and roadmap.
+2. **Two workflow proposals from 2026-09-29, before chunk B.** These are the assistant's recommendations, and the owner hasn't decided yet:
+   - **A. A branch and pull request for each piece of work.** CI runs on the pull request, and the assistant reviews it before the owner merges. This would start with the owner's first hands-on feature.
+   - **B. A professional baseline:**
+     - an `.editorconfig` with the standard .NET conventions;
+     - the .NET analyzers switched on;
+     - `dotnet format` checked in CI;
+     - package versions in one `Directory.Packages.props` (Central Package Management).
+
+     A detailed plan comes before any change.
+3. **A review of the design process, whenever the owner wants it.** This was the owner's first extensive system design, so they want to go back over every decision, be quizzed, and ask follow-up questions. Each ADR records its options and reasons; [architecture.md](architecture.md) holds the building blocks, risks and roadmap.
 
 ## Decisions ahead (not yet made)
 

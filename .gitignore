@@ -4,6 +4,12 @@
 .env.*
 !.env.example
 
+# Private keys: they belong outside the repository (for example in ~/.oci or ~/.ssh).
+# These rules are a safety net in case one is copied in by mistake.
+*.pem
+*.key
+.oci/
+
 # Operating system files
 Thumbs.db
 desktop.ini

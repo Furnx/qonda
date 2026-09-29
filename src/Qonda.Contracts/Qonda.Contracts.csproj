@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Types shared by the server and the learner app (ADR-0011). Keep it free of
+       server-only dependencies: it is also downloaded to learners' browsers. -->
+
+</Project>

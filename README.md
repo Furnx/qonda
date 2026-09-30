@@ -24,6 +24,8 @@ dotnet run --project src/Qonda.Server --launch-profile https
 
 Then open https://localhost:7071. The learner app runs in the browser, and its home page shows a message from the backend.
 
+To make a change, follow [CONTRIBUTING.md](CONTRIBUTING.md): the branch and pull-request workflow, the checks to run before pushing, and the code conventions.
+
 ## What's here
 
 | Path | Contents |

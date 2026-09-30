@@ -7,7 +7,7 @@
   <ItemGroup>
     <ProjectReference Include="..\Qonda.Client\Qonda.Client.csproj" />
     <ProjectReference Include="..\Qonda.Contracts\Qonda.Contracts.csproj" />
-    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="10.0.12" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" />
   </ItemGroup>
 
 </Project>

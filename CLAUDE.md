@@ -4,7 +4,7 @@ Qonda is an AI tutoring platform for South African high-school learners. It is p
 
 ## Building and testing
 
-The [README](README.md#running-it-locally) has the commands. Tests use Microsoft.Testing.Platform (set in `global.json`), so run them with `dotnet test --solution Qonda.slnx`. The CI build treats warnings as errors.
+The [README](README.md#running-it-locally) has the commands, and [CONTRIBUTING.md](CONTRIBUTING.md) has the checks to run before handing work over: `dotnet format Qonda.slnx --verify-no-changes`, `dotnet build Qonda.slnx -warnaserror` and `dotnet test --solution Qonda.slnx`. Tests use Microsoft.Testing.Platform (set in `global.json`). Code style comes from `.editorconfig`, and package versions from `Directory.Packages.props`.
 
 ## At the start of every session
 

@@ -24,5 +24,6 @@ public sealed class StatusEndpointTests(WebApplicationFactory<App> factory)
 
         Assert.NotNull(status);
         Assert.Equal("Qonda's backend is running.", status.Message);
+        Assert.Equal("Development", status.EnvironmentName);
     }
 }

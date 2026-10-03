@@ -9,6 +9,7 @@
 {
     <p>@status.Message</p>
     <p>Server time: @status.ServerTime.ToLocalTime().ToString("HH:mm:ss")</p>
+    <p>Environment: @status.EnvironmentName</p>
 }
 else if (error is not null)
 {

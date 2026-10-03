@@ -28,7 +28,8 @@ app.UseAntiforgery();
 app.MapStaticAssets();
 
 // The API. The learner app calls it from the browser, at the same address (ADR-0014).
-app.MapGet("/api/status", () => new StatusResponse("Qonda's backend is running.", DateTimeOffset.UtcNow));
+app.MapGet("/api/status", (IHostEnvironment environment) => new StatusResponse("Qonda's backend is running.", DateTimeOffset.UtcNow, environment.EnvironmentName));
+
 
 app.MapRazorComponents<App>()
     .AddInteractiveWebAssemblyRenderMode()

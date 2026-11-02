@@ -1,8 +1,16 @@
 # Next steps
 
-Where the project stands and what comes next. Start here when picking the work back up, whether you are the owner, a collaborator or an AI assistant. Keep this file current as work happens; [CLAUDE.md](../CLAUDE.md) tells AI assistants when to update it.
+Where the project stands and what comes next. Start here when picking the work back up, whether you are the owner, a collaborator or an AI assistant. Keep this file current as work happens; [AGENTS.md](../AGENTS.md) tells AI assistants when to update it, and [CONTRIBUTING.md](../CONTRIBUTING.md#picking-the-work-back-up-with-or-without-an-ai) explains how to pick the work back up.
 
-Last updated: 2026-09-29, during the second session.
+Last updated: 2026-11-02.
+
+## Resume here
+
+- **Last done (2026-11-02):** made the repository resumable without any chat history: this box, saved plans in [docs/plans/](plans/README.md), [AGENTS.md](../AGENTS.md) for any AI tool, and a "picking the work back up" section in [CONTRIBUTING.md](../CONTRIBUTING.md).
+- **Before that (2026-10-02):** pull request 2, the owner's first feature: the environment name on the home page, through all four projects.
+- **Next action:** plan chunk B of the walking skeleton (a lesson from the database), and save the plan in [docs/plans/](plans/README.md) before building.
+- **Why:** the walking skeleton proves each layer works end to end before features are built on it. Chunk B adds the database layer.
+- **Blocked:** nothing for chunk B. The Oracle server still doesn't exist (no capacity on 2026-11-02), but it's only needed for chunk E.
 
 ## Where things stand
 
@@ -10,7 +18,7 @@ Last updated: 2026-09-29, during the second session.
 - The GitHub remote is the private repository `Furnx/qonda`, connected as `origin` over SSH.
 - Step 3, the architecture, is finished: see [architecture.md](architecture.md) and the [ADRs](decisions/README.md).
 - The main stack and hosting are chosen: C# and .NET throughout, with a Blazor WebAssembly learner app, PostgreSQL, .NET's own sign-in, Gemini behind the AI gateway, Resend for email, and an always-free Oracle Cloud server (see "Decisions so far").
-- Step 4, the walking skeleton, has started. The first code exists: a server, the learner app and shared types, with one test and a CI build (see "The plan").
+- Step 4, the walking skeleton, is under way. Chunk A is done: a server, the learner app and shared types, with a test and CI. Pull requests 1 (the code-style baseline) and 2 (the owner's first feature) are merged (see "The plan").
 - Run `git status` and `git log` to see what has been committed and pushed.
 
 ## Decisions so far
@@ -39,8 +47,8 @@ Last updated: 2026-09-29, during the second session.
 - **Hosting:** an always-free Oracle Cloud server with Johannesburg as the home region, running the backend and PostgreSQL in Docker. It stays on Always Free, not Pay As You Go. The owner runs the server and accepts the risks of idle reclamation and limited capacity. The ADR lists the hosts to move to if needed ([ADR-0013](decisions/0013-host-on-an-always-free-oracle-server.md)).
 - **How work is done** (decided on 2026-09-29, following the assistant's recommendation):
   - Every piece of work happens on a branch and reaches `main` through a pull request. CI runs on the pull request, and the assistant reviews it before the owner merges. GitHub's free plan can't enforce this on a private repository, so it's a habit rather than a lock.
-  - A professional baseline comes before chunk B: an `.editorconfig` with the standard .NET conventions, the .NET analyzers at `latest-recommended`, `dotnet format` checked in CI, package versions in one `Directory.Packages.props`, and a `CONTRIBUTING.md`. The owner approved the plan on 2026-09-29, and it's built on the branch `chore/professional-baseline`. All CI checks pass locally from a clean build. It's waiting for the owner to open pull request 1.
-  - The order: chunk A reached `main` directly, in commits pushed before this decision. So pull request 1 is the baseline, and pull request 2 is the owner's first hands-on feature.
+  - A professional baseline is in place, merged as pull request 1 on 2026-09-29: an `.editorconfig` with the standard .NET conventions, the .NET analyzers at `latest-recommended`, `dotnet format` checked in CI, package versions in one `Directory.Packages.props`, and a `CONTRIBUTING.md`.
+  - The repository is the source of truth, not chat history (decided on 2026-11-02, after a month away made picking the work back up hard). Every approved plan is saved in [docs/plans/](plans/README.md) before building. The "Resume here" box is updated in the same pull request as the work it describes. The instructions for AI assistants live in [AGENTS.md](../AGENTS.md), which most AI tools read, and `CLAUDE.md` points to it.
 - **Open questions:** Q1, Q4 and Q6 are resolved, Q7 is narrowed, Q8 has progress from ADR-0001, Q11 has progress on the MVP books' licences, and Q12 was split out from Q4. Q13 (a tutor character or mascot) was added; the owner is leaning towards a funny, quirky character.
 
 ## The plan
@@ -55,13 +63,13 @@ Each step feeds the next.
      - only the modules the path touches are built.
    - **Chunks.** Each ends with something working, and each gets its own plan, approved by the owner, before it is built:
      - **A. Tools and foundations:** built on 2026-09-29. The .NET 10 SDK (10.0.401) and VS Code's C# Dev Kit are installed. The projects are in place: `src/Qonda.Server`, `src/Qonda.Client`, `src/Qonda.Contracts` and `tests/Qonda.Server.Tests`. `GET /api/status` is shown on the learner app's home page, and there is a start-up placeholder and a CI workflow. The build has no warnings, and the test passes locally, including CI's exact commands. CI on GitHub passed on the owner's pushes to `main`, and the owner saw the app working in a browser, both on 2026-09-29. **Done.**
-     - **B. A lesson from the database:** PostgreSQL in Docker, and the hand-written heart lesson and question stored and shown. This is the first module project (ADR-0004).
+     - **B. A lesson from the database** ← *next*: PostgreSQL in Docker, and the hand-written heart lesson and question stored and shown. This is the first module project (ADR-0004). It isn't planned yet; its plan goes in [docs/plans/](plans/README.md).
      - **C. Answer, check, tutor, save:** the answer checker, the AI gateway with Gemini, the tutor, and the attempt saved for the test learner.
      - **D. Sign-in** with ASP.NET Core Identity.
      - **E. Deploy** to the Oracle server over HTTPS at the domain.
    - **The Oracle server:**
      - **Account:** the owner signed up on 2026-09-28, with Johannesburg as the home region.
-     - **Attempts so far:** creating the server (`qonda-server`, VM.Standard.A1.Flex, 1 OCPU, 6 GB, Ubuntu 24.04) failed with "Out of capacity" on 2026-09-28 and 2026-09-29. Johannesburg has one availability domain, so there is nowhere else in the region to try.
+     - **Attempts so far:** creating the server (`qonda-server`, VM.Standard.A1.Flex, 1 OCPU, 6 GB, Ubuntu 24.04) failed with "Out of capacity" on 2026-09-28 and 2026-09-29. On 2026-11-02 the script's dry run confirmed there's still no server, and the retry script isn't running. Johannesburg has one availability domain, so there is nowhere else in the region to try.
      - **Retry script:** [deploy/oracle/create_server.py](../deploy/oracle/create_server.py) asks for the server every 2 minutes until there is capacity, and assigns the public IP itself. Its [README](../deploy/oracle/README.md) covers setup and running it. It was tested on 2026-09-29: the dry run found the network (`qonda-vcn`, created with the VCN wizard), the image and the SSH key `qonda-oracle.key.pub`, and one real attempt correctly recognised "out of capacity". The owner runs it from their own terminal while the laptop is awake.
      - **Not blocking:** the skeleton is built and run locally first, and the server is needed only when deploying. If there is still no capacity by then, use the fallbacks in [ADR-0013](decisions/0013-host-on-an-always-free-oracle-server.md): the AMD micro servers, automated retries, Pay As You Go (the owner's call), or another host.
    - Also needed during this step: a free Gemini API key for the tutor's reply, and the domain, bought before deploying. The PWA and sign-in cookies need HTTPS, which is set up for the domain.

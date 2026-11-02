@@ -12,11 +12,25 @@ Every change reaches `main` through a pull request. Nothing is committed to `mai
    - `fix/` for bug fixes;
    - `chore/` for tooling and setup;
    - `docs/` for documentation only.
-3. **Make the change, with tests.** Keep each branch to one piece of work.
-4. **Run the checks locally** (see below) before pushing.
-5. **Push and open a pull request:** `git push -u origin <branch>`, then `gh pr create --fill`, or use the link that `git push` prints.
-6. **Wait for CI to pass and for a review.** Fix anything raised by pushing more commits to the same branch.
-7. **Merge with "Squash and merge"**, so each pull request becomes one commit on `main`. Then delete the branch.
+3. **Make the change, with tests.** Keep each branch to one piece of work. If it has a plan in [docs/plans/](docs/plans/README.md), follow it and tick off each step as you finish it.
+4. **Update the status:** the "Resume here" box in [docs/next-steps.md](docs/next-steps.md), and the plan's checklist. These go in this same pull request, never a later one.
+5. **Run the checks locally** (see below) before pushing.
+6. **Push and open a pull request:** `git push -u origin <branch>`, then `gh pr create`. Give it a description: what changed, why, and how it was tested.
+7. **Wait for CI to pass and for a review.** Fix anything raised by pushing more commits to the same branch.
+8. **Merge with "Squash and merge"**, so each pull request becomes one commit on `main`. Then delete the branch.
+
+## Picking the work back up, with or without an AI
+
+The repository holds everything needed to continue. Nothing depends on a chat history.
+
+1. **Get up to date:** `git switch main`, then `git pull`.
+2. **Read the "Resume here" box** at the top of [docs/next-steps.md](docs/next-steps.md). It says what was done last, and what's next.
+3. **Open the plan.** If a plan in [docs/plans/](docs/plans/README.md) is in progress, continue from its first unticked step. If the next piece of work has no plan yet, write one from the template there before building.
+4. **For the *why*:** the [ADRs](docs/decisions/README.md) explain every decision, and [docs/architecture.md](docs/architecture.md) shows the design.
+5. **For the *how*:** Microsoft's official docs: [C#](https://learn.microsoft.com/dotnet/csharp/), [ASP.NET Core](https://learn.microsoft.com/aspnet/core/), [Blazor](https://learn.microsoft.com/aspnet/core/blazor/) and [EF Core](https://learn.microsoft.com/ef/core/).
+6. **Then follow the workflow above:** branch, change, update the status, check, pull request.
+
+**With an AI tool:** most AI coding tools read [AGENTS.md](AGENTS.md) automatically. If yours doesn't, start with: *"Read AGENTS.md and docs/next-steps.md, then tell me where things stand."*
 
 ## Checks to run before pushing
 

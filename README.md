@@ -39,8 +39,10 @@ To make a change, follow [CONTRIBUTING.md](CONTRIBUTING.md): the branch and pull
 | [docs/open-questions.md](docs/open-questions.md) | Ambiguities and missing requirements that still need answers. |
 | [docs/architecture.md](docs/architecture.md) | The current design: the building blocks, how they interact and how the MVP loop moves through them. A first draft, under review. |
 | [docs/decisions/](docs/decisions/README.md) | Architecture Decision Records (ADRs): one file per significant decision, with the options considered and the reasoning. |
-| [docs/next-steps.md](docs/next-steps.md) | Current status, the plan, and what is waiting on a decision. Start here when picking the work back up. |
-| [CLAUDE.md](CLAUDE.md) | Instructions for AI coding assistants working in this repository, including how `docs/next-steps.md` is kept current. |
+| [docs/next-steps.md](docs/next-steps.md) | Current status, the plan, and what is waiting on a decision. Start with its "Resume here" box when picking the work back up. |
+| [docs/plans/](docs/plans/README.md) | One plan per piece of work, written before building, with a checklist ticked off as it's done. |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | How work reaches `main`, the checks to run, the conventions, and how to pick the work back up with or without an AI. |
+| [AGENTS.md](AGENTS.md) | Instructions for any AI coding assistant working in this repository. [CLAUDE.md](CLAUDE.md) points to it. |
 
 ## How the docs fit together
 
@@ -48,3 +50,4 @@ To make a change, follow [CONTRIBUTING.md](CONTRIBUTING.md): the branch and pull
 - Anything unclear or missing in the brief is recorded as an **open question**.
 - When a question is answered or a significant technical choice is made, the reasoning goes into an **ADR**, and the brief or open questions are updated to match.
 - The **architecture** document describes the current design. The ADRs record why it looks the way it does.
+- A **plan** says how a piece of work gets done, step by step. **next-steps.md** says where things stand right now. Together they let anyone pick the work back up without a chat history.

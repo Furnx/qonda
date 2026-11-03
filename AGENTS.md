@@ -6,9 +6,10 @@ Qonda is an AI tutoring platform for South African high-school learners. It is p
 
 ## At the start of every session
 
-1. Read the **"Resume here"** box at the top of [docs/next-steps.md](docs/next-steps.md), then the rest of that file. It holds the current status, the plan, and what is waiting on a decision.
-2. If a plan is in progress, read it in [docs/plans/](docs/plans/README.md) and find the first unticked step.
-3. Briefly tell the person you're working with where things stand and what the next action is.
+1. Check for unfinished work: run `git branch`. Merged branches are deleted, so any branch other than `main` is unfinished, and its copy of docs/next-steps.md is the newest. If one exists and isn't checked out, tell the person and suggest switching to it.
+2. Read the **"Resume here"** box at the top of [docs/next-steps.md](docs/next-steps.md), then the rest of that file. It holds the current status, the plan, and what is waiting on a decision.
+3. If a plan is in progress, read it in [docs/plans/](docs/plans/README.md) and find the first unticked step.
+4. Briefly tell the person you're working with where things stand and what the next action is.
 
 The repository is the source of truth. Chat history may be lost, so anything needed to continue the work must be written in the repository.
 
@@ -29,7 +30,7 @@ Keep the **"Resume here"** box short and accurate: the last thing done (with its
 
 Keep the rest of the file a snapshot of the current state, not a log. Remove items once they are done (git history keeps them), and update the "Last updated" line. Say in your reply when you've changed the file, so it gets committed with the rest of the work.
 
-If the person says they are wrapping up, check that the file reflects everything from the session.
+If the person says they are wrapping up, check that the file reflects everything from the session, and remind them to commit and push the branch even if the work is unfinished.
 
 ## Plans
 

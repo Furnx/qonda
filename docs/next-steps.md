@@ -2,12 +2,12 @@
 
 Where the project stands and what comes next. Start here when picking the work back up, whether you are the owner, a collaborator or an AI assistant. Keep this file current as work happens; [AGENTS.md](../AGENTS.md) tells AI assistants when to update it, and [CONTRIBUTING.md](../CONTRIBUTING.md#picking-the-work-back-up-with-or-without-an-ai) explains how to pick the work back up.
 
-Last updated: 2026-11-02.
+Last updated: 2026-11-03.
 
 ## Resume here
 
-- **Last done (2026-11-02):** made the repository resumable without any chat history: this box, saved plans in [docs/plans/](plans/README.md), [AGENTS.md](../AGENTS.md) for any AI tool, and a "picking the work back up" section in [CONTRIBUTING.md](../CONTRIBUTING.md).
-- **Before that (2026-10-02):** pull request 2, the owner's first feature: the environment name on the home page, through all four projects.
+- **Last done (2026-11-03):** closed a gap in picking the work back up. Merged branches are now deleted, on GitHub and locally, so any branch other than `main` is unfinished work, and its "Resume here" box is the newest. Unfinished work is pushed when stopping. See [CONTRIBUTING.md](../CONTRIBUTING.md#picking-the-work-back-up-with-or-without-an-ai).
+- **Before that (2026-11-02):** pull request 3 made the repository resumable without any chat history: this box, saved plans in [docs/plans/](plans/README.md), [AGENTS.md](../AGENTS.md) for any AI tool, and a "picking the work back up" section in [CONTRIBUTING.md](../CONTRIBUTING.md).
 - **Next action:** plan chunk B of the walking skeleton (a lesson from the database), and save the plan in [docs/plans/](plans/README.md) before building.
 - **Why:** the walking skeleton proves each layer works end to end before features are built on it. Chunk B adds the database layer.
 - **Blocked:** nothing for chunk B. The Oracle server still doesn't exist (no capacity on 2026-11-02), but it's only needed for chunk E.
@@ -18,7 +18,7 @@ Last updated: 2026-11-02.
 - The GitHub remote is the private repository `Furnx/qonda`, connected as `origin` over SSH.
 - Step 3, the architecture, is finished: see [architecture.md](architecture.md) and the [ADRs](decisions/README.md).
 - The main stack and hosting are chosen: C# and .NET throughout, with a Blazor WebAssembly learner app, PostgreSQL, .NET's own sign-in, Gemini behind the AI gateway, Resend for email, and an always-free Oracle Cloud server (see "Decisions so far").
-- Step 4, the walking skeleton, is under way. Chunk A is done: a server, the learner app and shared types, with a test and CI. Pull requests 1 (the code-style baseline) and 2 (the owner's first feature) are merged (see "The plan").
+- Step 4, the walking skeleton, is under way. Chunk A is done: a server, the learner app and shared types, with a test and CI. Pull requests 1 (the code-style baseline), 2 (the owner's first feature) and 3 (resuming without chat history) are merged (see "The plan").
 - Run `git status` and `git log` to see what has been committed and pushed.
 
 ## Decisions so far
@@ -48,7 +48,7 @@ Last updated: 2026-11-02.
 - **How work is done** (decided on 2026-09-29, following the assistant's recommendation):
   - Every piece of work happens on a branch and reaches `main` through a pull request. CI runs on the pull request, and the assistant reviews it before the owner merges. GitHub's free plan can't enforce this on a private repository, so it's a habit rather than a lock.
   - A professional baseline is in place, merged as pull request 1 on 2026-09-29: an `.editorconfig` with the standard .NET conventions, the .NET analyzers at `latest-recommended`, `dotnet format` checked in CI, package versions in one `Directory.Packages.props`, and a `CONTRIBUTING.md`.
-  - The repository is the source of truth, not chat history (decided on 2026-11-02, after a month away made picking the work back up hard). Every approved plan is saved in [docs/plans/](plans/README.md) before building. The "Resume here" box is updated in the same pull request as the work it describes. The instructions for AI assistants live in [AGENTS.md](../AGENTS.md), which most AI tools read, and `CLAUDE.md` points to it.
+  - The repository is the source of truth, not chat history (decided on 2026-11-02, after a month away made picking the work back up hard). Every approved plan is saved in [docs/plans/](plans/README.md) before building. The "Resume here" box is updated in the same pull request as the work it describes. The instructions for AI assistants live in [AGENTS.md](../AGENTS.md), which most AI tools read, and `CLAUDE.md` points to it. Merged branches are deleted, on GitHub automatically and locally by hand, so any branch left over is unfinished work.
 - **Open questions:** Q1, Q4 and Q6 are resolved, Q7 is narrowed, Q8 has progress from ADR-0001, Q11 has progress on the MVP books' licences, and Q12 was split out from Q4. Q13 (a tutor character or mascot) was added; the owner is leaning towards a funny, quirky character.
 
 ## The plan

@@ -1,20 +1,27 @@
+# Runs the same checks as CI (.github/workflows/ci.yml), starting from a fresh restore.
+# Keep the two in step: if a command changes in one, change it in the other.
+# Usage: `make check`. Needs `make`, which Windows doesn't include by default.
+# Commands must be indented with a tab, not spaces (see .editorconfig).
+
 SOLUTION = Qonda.slnx
+CONFIGURATION = Release
 
-.PHONY: restore format build test check clean
+.PHONY: check restore format build test clean
 
+check: format test
+
+# --force re-runs the restore, and with it NuGet's security audit, as on CI's fresh machine.
 restore:
 	dotnet restore $(SOLUTION) --force
 
-format:
-	dotnet format $(SOLUTION) --verify-no-changes
+format: restore
+	dotnet format $(SOLUTION) --verify-no-changes --no-restore
 
-build:
-	dotnet build $(SOLUTION) -warnaserror
+build: restore
+	dotnet build $(SOLUTION) --no-restore --configuration $(CONFIGURATION) -warnaserror
 
-test:
-	dotnet test --solution $(SOLUTION)
-
-check: restore format build test
+test: build
+	dotnet test --solution $(SOLUTION) --no-build --configuration $(CONFIGURATION)
 
 clean:
-	dotnet clean $(SOLUTION)
+	dotnet clean $(SOLUTION) --configuration $(CONFIGURATION)

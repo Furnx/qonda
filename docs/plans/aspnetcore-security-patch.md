@@ -16,6 +16,10 @@ CI passes again, and Qonda builds and runs on a patched ASP.NET Core. On 2026-10
 | `Directory.Packages.props` | The three `Microsoft.AspNetCore.*` packages, 10.0.12 → 10.0.14 | 10.0.13 is the first fixed version. 10.0.14 (2026-10-25) is the latest, and also a security release |
 | `global.json` | SDK 10.0.401 → 10.0.403 | The server and the tests run on the ASP.NET Core runtime installed with the SDK, which NuGet's audit can't see. SDK 10.0.403 brings runtime 10.0.14 |
 | `docs/next-steps.md` | The "Resume here" box and the installed SDK version | Status goes in the same pull request as the work |
+| `CONTRIBUTING.md`, `AGENTS.md` | `dotnet restore --force` joins the checks. Status is written as it will read once merged, and nothing is merged while CI is failing | The local checks missed the vulnerability because a cached restore skips the audit, and pull requests 3 and 4 were merged while CI was failing |
+| `docs/plans/README.md` | The plan's status is set to Done in its own pull request | So `main` is never out of date |
+| `Makefile` (added by the owner) | `make check` runs CI's exact commands, starting with a fresh restore | One command for all the checks, matching CI. Added to this pull request at the owner's choice |
+| `.editorconfig` | `[Makefile]` uses tabs | `make` requires tabs, and the `[*]` section says spaces |
 
 ## Steps
 
@@ -23,7 +27,8 @@ CI passes again, and Qonda builds and runs on a patched ASP.NET Core. On 2026-10
 - [x] 2. Update the package versions in `Directory.Packages.props`.
 - [x] 3. Update the SDK version in `global.json`.
 - [x] 4. Check: `dotnet restore Qonda.slnx --force` reports no NU1903, and the three checks in [CONTRIBUTING.md](../../CONTRIBUTING.md#checks-to-run-before-pushing) pass.
-- [x] 5. Write this plan and the "Resume here" box as they'll read once merged. Then open the pull request, and merge only once CI is green.
+- [x] 5. Add the owner's Makefile, matched to CI's commands, and the tab rule in `.editorconfig`. Check that `make check` passes.
+- [x] 6. Write this plan and the "Resume here" box as they'll read once merged. Then open the pull request, and merge only once CI is green.
 
 ## Verification
 

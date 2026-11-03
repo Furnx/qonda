@@ -12,6 +12,10 @@ end_of_line = lf
 [*.{yml,yaml}]
 indent_size = 2
 
+# Qonda: make requires a tab before each command in a Makefile.
+[Makefile]
+indent_style = tab
+
 # Qonda: test method names may use underscores for readability, for example
 # Status_endpoint_reports_that_the_backend_is_running. That's a common .NET testing
 # convention. CA1707 still forbids underscores in member names everywhere else.

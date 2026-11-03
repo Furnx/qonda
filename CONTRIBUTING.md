@@ -39,12 +39,15 @@ The repository holds everything needed to continue. Nothing depends on a chat hi
 CI runs the same checks, and a pull request isn't merged until they pass.
 
 ```
+dotnet restore Qonda.slnx --force
 dotnet format Qonda.slnx --verify-no-changes
 dotnet build Qonda.slnx -warnaserror
 dotnet test --solution Qonda.slnx
 ```
 
-If the first check fails, `dotnet format Qonda.slnx` fixes most problems automatically.
+- `--force` makes the restore run again, and with it NuGet's security audit. Without it, a restore with nothing new to do is skipped, so a newly published vulnerability only shows up in CI.
+- If the format check fails, `dotnet format Qonda.slnx` fixes most problems automatically.
+- If you have `make`, `make check` runs CI's exact commands from the [Makefile](Makefile), including CI's Release build. Windows doesn't include `make`.
 
 ## Conventions
 

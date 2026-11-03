@@ -6,7 +6,7 @@ Last updated: 2026-11-03.
 
 ## Resume here
 
-- **Last done (2026-11-03):** patched ASP.NET Core to 10.0.14 and the SDK to 10.0.403 ([the plan](plans/aspnetcore-security-patch.md)). CI had failed on `main` since 2026-11-02, because NuGet's audit found two high-severity vulnerabilities in 10.0.12, published on 2026-10-13. Pull requests 3 and 4 were merged while CI was failing; their docs changes were fine. Merge only when CI is green.
+- **Last done (2026-11-03):** patched ASP.NET Core to 10.0.14 and the SDK to 10.0.403 ([the plan](plans/aspnetcore-security-patch.md)). CI had failed on `main` since 2026-11-02, because NuGet's audit found two high-severity vulnerabilities in 10.0.12, published on 2026-10-13. Pull requests 3 and 4 were merged while CI was failing; their docs changes were fine. Merge only when CI is green. The local checks now start with `dotnet restore --force`, and the owner's new Makefile runs CI's exact commands with `make check`.
 - **Before that (2026-11-03):** pull request 4. Merged branches are now deleted, so any branch other than `main` is unfinished work. See [CONTRIBUTING.md](../CONTRIBUTING.md#picking-the-work-back-up-with-or-without-an-ai).
 - **Next action:** plan chunk B of the walking skeleton (a lesson from the database), and save the plan in [docs/plans/](plans/README.md) before building.
 - **Why:** the walking skeleton proves each layer works end to end before features are built on it. Chunk B adds the database layer.

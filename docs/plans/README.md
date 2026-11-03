@@ -9,7 +9,7 @@ Plans exist so the work can be picked up by anyone, at any point: the owner work
 1. A plan is proposed, discussed, and approved by the owner.
 2. It's saved here as `<short-name>.md`, for example `chunk-b-lesson-from-database.md`, on the branch of the work it describes.
 3. Its steps are ticked off (`- [x]`) as they're done, in the same pull request as the work.
-4. When the work is merged, the plan's status becomes **Done**. Plans are kept as a record of how the work was done.
+4. The pull request's last change sets the plan's status to **Done**, as it will read once merged, so `main` is never out of date. Plans are kept as a record of how the work was done.
 
 To pick up work mid-way: open the plan, read it, and continue from the first unticked step.
 

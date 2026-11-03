@@ -6,8 +6,8 @@ Last updated: 2026-11-03.
 
 ## Resume here
 
-- **Last done (2026-11-03):** closed a gap in picking the work back up. Merged branches are now deleted, on GitHub and locally, so any branch other than `main` is unfinished work, and its "Resume here" box is the newest. Unfinished work is pushed when stopping. See [CONTRIBUTING.md](../CONTRIBUTING.md#picking-the-work-back-up-with-or-without-an-ai).
-- **Before that (2026-11-02):** pull request 3 made the repository resumable without any chat history: this box, saved plans in [docs/plans/](plans/README.md), [AGENTS.md](../AGENTS.md) for any AI tool, and a "picking the work back up" section in [CONTRIBUTING.md](../CONTRIBUTING.md).
+- **Last done (2026-11-03):** patched ASP.NET Core to 10.0.14 and the SDK to 10.0.403 ([the plan](plans/aspnetcore-security-patch.md)). CI had failed on `main` since 2026-11-02, because NuGet's audit found two high-severity vulnerabilities in 10.0.12, published on 2026-10-13. Pull requests 3 and 4 were merged while CI was failing; their docs changes were fine. Merge only when CI is green. The local checks now start with `dotnet restore --force`, and the owner's new Makefile runs CI's exact commands with `make check`.
+- **Before that (2026-11-03):** pull request 4. Merged branches are now deleted, so any branch other than `main` is unfinished work. See [CONTRIBUTING.md](../CONTRIBUTING.md#picking-the-work-back-up-with-or-without-an-ai).
 - **Next action:** plan chunk B of the walking skeleton (a lesson from the database), and save the plan in [docs/plans/](plans/README.md) before building.
 - **Why:** the walking skeleton proves each layer works end to end before features are built on it. Chunk B adds the database layer.
 - **Blocked:** nothing for chunk B. The Oracle server still doesn't exist (no capacity on 2026-11-02), but it's only needed for chunk E.
@@ -18,7 +18,7 @@ Last updated: 2026-11-03.
 - The GitHub remote is the private repository `Furnx/qonda`, connected as `origin` over SSH.
 - Step 3, the architecture, is finished: see [architecture.md](architecture.md) and the [ADRs](decisions/README.md).
 - The main stack and hosting are chosen: C# and .NET throughout, with a Blazor WebAssembly learner app, PostgreSQL, .NET's own sign-in, Gemini behind the AI gateway, Resend for email, and an always-free Oracle Cloud server (see "Decisions so far").
-- Step 4, the walking skeleton, is under way. Chunk A is done: a server, the learner app and shared types, with a test and CI. Pull requests 1 (the code-style baseline), 2 (the owner's first feature) and 3 (resuming without chat history) are merged (see "The plan").
+- Step 4, the walking skeleton, is under way. Chunk A is done: a server, the learner app and shared types, with a test and CI. Pull requests 1 (the code-style baseline), 2 (the owner's first feature), 3 and 4 (resuming without chat history) and 5 (a security patch) are merged (see "The plan").
 - Run `git status` and `git log` to see what has been committed and pushed.
 
 ## Decisions so far
@@ -62,7 +62,7 @@ Each step feeds the next.
      - the answer check is the simplest code comparison against the book's answer;
      - only the modules the path touches are built.
    - **Chunks.** Each ends with something working, and each gets its own plan, approved by the owner, before it is built:
-     - **A. Tools and foundations:** built on 2026-09-29. The .NET 10 SDK (10.0.401) and VS Code's C# Dev Kit are installed. The projects are in place: `src/Qonda.Server`, `src/Qonda.Client`, `src/Qonda.Contracts` and `tests/Qonda.Server.Tests`. `GET /api/status` is shown on the learner app's home page, and there is a start-up placeholder and a CI workflow. The build has no warnings, and the test passes locally, including CI's exact commands. CI on GitHub passed on the owner's pushes to `main`, and the owner saw the app working in a browser, both on 2026-09-29. **Done.**
+     - **A. Tools and foundations:** built on 2026-09-29. The .NET 10 SDK and VS Code's C# Dev Kit are installed. The projects are in place: `src/Qonda.Server`, `src/Qonda.Client`, `src/Qonda.Contracts` and `tests/Qonda.Server.Tests`. `GET /api/status` is shown on the learner app's home page, and there is a start-up placeholder and a CI workflow. The build has no warnings, and the test passes locally, including CI's exact commands. CI on GitHub passed on the owner's pushes to `main`, and the owner saw the app working in a browser, both on 2026-09-29. **Done.**
      - **B. A lesson from the database** ← *next*: PostgreSQL in Docker, and the hand-written heart lesson and question stored and shown. This is the first module project (ADR-0004). It isn't planned yet; its plan goes in [docs/plans/](plans/README.md).
      - **C. Answer, check, tutor, save:** the answer checker, the AI gateway with Gemini, the tutor, and the attempt saved for the test learner.
      - **D. Sign-in** with ASP.NET Core Identity.
@@ -127,7 +127,7 @@ These are recorded so the constraints are clear. No recommendation has been made
 
 These notes are for the owner's development machine.
 
-- **Installed:** git 2.34, GitHub CLI, Node 22, Python 3.13 (`python`), Java 25 (Temurin), Maven 3.9, Docker, and the .NET 10 SDK (10.0.401, installed with winget on 2026-09-29), with VS Code's C# Dev Kit. Gradle and Ollama are not installed.
+- **Installed:** git 2.34, GitHub CLI, Node 22, Python 3.13 (`python`), Java 25 (Temurin), Maven 3.9, Docker, and the .NET 10 SDK (10.0.403, updated on 2026-11-03 for a security patch; first installed with winget on 2026-09-29), with VS Code's C# Dev Kit. Gradle and Ollama are not installed.
 - **AWS:** the owner has an account on AWS's Free plan: up to $200 in credits. The account closes 6 months after it was opened, or when the credits run out, unless it is upgraded to a paid plan. The Free plan never charges.
 - **Oracle tools:** Oracle's command-line tool (3.94.1) and Python SDK are in a Python environment at `C:\Users\nkosi\.venvs\qonda-oci`, outside OneDrive. The API key and config are in `C:\Users\nkosi\.oci\`, and the server's SSH key pair is `C:\Users\nkosi\.ssh\qonda-oracle.key` and `.key.pub`. All of these stay outside the repository.
 - **Hardware:** 7.7 GB of RAM, a 2-core Intel Core i3 and integrated graphics. That is too little to run useful AI models locally, and heavy editors such as IntelliJ IDEA or the full Visual Studio will feel slow.

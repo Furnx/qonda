@@ -15,7 +15,7 @@ The repository is the source of truth. Chat history may be lost, so anything nee
 
 ## Building and testing
 
-The [README](README.md#running-it-locally) has the commands, and [CONTRIBUTING.md](CONTRIBUTING.md) has the checks to run before handing work over: `dotnet format Qonda.slnx --verify-no-changes`, `dotnet build Qonda.slnx -warnaserror` and `dotnet test --solution Qonda.slnx`. Tests use Microsoft.Testing.Platform (set in `global.json`). Code style comes from `.editorconfig`, and package versions from `Directory.Packages.props`.
+The [README](README.md#running-it-locally) has the commands, and [CONTRIBUTING.md](CONTRIBUTING.md) has the checks to run before handing work over: `dotnet restore Qonda.slnx --force` (so NuGet's security audit runs again), `dotnet format Qonda.slnx --verify-no-changes`, `dotnet build Qonda.slnx -warnaserror` and `dotnet test --solution Qonda.slnx`. `make check` runs CI's exact commands, if `make` is installed. Tests use Microsoft.Testing.Platform (set in `global.json`). Code style comes from `.editorconfig`, and package versions from `Directory.Packages.props`.
 
 ## Keep docs/next-steps.md current
 

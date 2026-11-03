@@ -13,10 +13,10 @@ Every change reaches `main` through a pull request. Nothing is committed to `mai
    - `chore/` for tooling and setup;
    - `docs/` for documentation only.
 3. **Make the change, with tests.** Keep each branch to one piece of work. If it has a plan in [docs/plans/](docs/plans/README.md), follow it and tick off each step as you finish it.
-4. **Update the status:** the "Resume here" box in [docs/next-steps.md](docs/next-steps.md), and the plan's checklist. These go in this same pull request, never a later one.
+4. **Update the status:** the "Resume here" box in [docs/next-steps.md](docs/next-steps.md), and the plan's checklist. Write them as they'll read once this is merged. They go in this same pull request, never a later one.
 5. **Run the checks locally** (see below) before pushing.
 6. **Push and open a pull request:** `git push -u origin <branch>`, then `gh pr create`. Give it a description: what changed, why, and how it was tested.
-7. **Wait for CI to pass and for a review.** Fix anything raised by pushing more commits to the same branch.
+7. **Wait for CI to pass and for a review.** Fix anything raised by pushing more commits to the same branch. `gh pr checks <number>` shows the CI result. Never merge while it's failing.
 8. **Merge with "Squash and merge"**, so each pull request becomes one commit on `main`. GitHub then deletes the branch there. Delete your local copy too: `git switch main`, `git pull`, then `git branch -D <branch>`. It needs `-D` (force), because a squash merge puts one new commit on `main`, so Git doesn't recognise the branch's own commits as merged. Deleting merged branches means any branch still listed is unfinished work.
 
 ## Picking the work back up, with or without an AI
